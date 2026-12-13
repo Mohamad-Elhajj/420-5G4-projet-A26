@@ -4,12 +4,14 @@ weight = 2
 +++
 
 ## 1. Introduction
-![Alt text](./godot1.png)
-### Qu'est-ce que Godot Engine ? 
+
+![Alt text](godot1.png)
+
+#### Qu'est-ce que Godot Engine ? 
 
 Godot Engine est un moteur de développement de jeux vidéo gratuit et libre (open source), conçu pour créer des expériences interactives en deux dimensions (2D) comme en trois dimensions (3D). Il intègre un environnement de création complet regroupant des outils de conception visuelle, d'animation, de programmation et de gestion audio. Publié sous licence MIT, Godot se démarque par sa totale gratuité : les développeurs peuvent l'utiliser, le modifier et commercialiser leurs œuvres sans jamais payer de redevances. Pour coder les mécaniques de jeu, il supporte nativement le GDScript et le C#, ainsi que le C++ via son système d'extensions. De plus, il facilite le déploiement multiplateforme vers Windows, macOS, Linux, Android, iOS et le Web.
 
-### À quoi sert un moteur de jeu vidéo ?  
+#### À quoi sert un moteur de jeu vidéo ?  
 
 Un moteur de jeu vidéo est un cadre logiciel centralisant les technologies indispensables à la conception et à l'exécution d'un jeu. Sa pertinence réside dans le gain de temps considérable qu'il procure : au lieu de programmer manuellement les fondations techniques à partir de zéro, les créateurs s'appuient sur des systèmes déjà optimisés. Un moteur gère notamment : 
 
@@ -21,12 +23,54 @@ Un moteur de jeu vidéo est un cadre logiciel centralisant les technologies indi
 
 - Les entrées et l'exportation : détection des commandes (clavier, souris, manette) et compilation vers diverses plateformes. 
 
-Grâce à cette base robuste, les équipes peuvent concentrer leurs efforts sur la jouabilité et la direction artistique. 
+Grâce à cette base robuste, les équipes peuvent concentrer leurs efforts sur la jouabilité et la direction artistique.
+
 ## 2. Architecture et fonctionnement de Godot
+
+Godot repose sur une architecture modulaire articulée autour de quatre concepts clés qui favorisent la séparation des responsabilités et la réutilisation du code.
+
 ### 2.1 Le système de nœuds (Nodes)
+
+Un nœud est la brique élémentaire d'un jeu dans Godot. Chaque nœud possède une responsabilité précise, des propriétés configurables dans l'inspecteur et la capacité d'accueillir un script. Organisés selon une hiérarchie d'héritage de classes, les nœuds se divisent en plusieurs familles : généraux (Node), 2D (Node2D), 3D (Node3D), physiques (RigidBody2D), d'interface (Control, Button) et audio (AudioStreamPlayer).
+
+- Sprite2D : affiche une image ou une texture 2D (propriétés : texture, position, scale). 
+
+- Camera2D : définit la portion de l'écran visible par le joueur et suit ses déplacements. 
+
+- CharacterBody2D : gère un personnage contrôlé par l'utilisateur ainsi que ses collisions via des méthodes intégrées comme move_and_slide().
+
+![Alt text](godot2.png)
+
 ### 2.2 Les scènes (Scenes)
+
+Une scène est un regroupement hiérarchique de nœuds enregistré dans un fichier (.tscn) pour former une entité complète et autonome. Alors que le nœud représente un composant isolé, la scène assemble plusieurs nœuds aux rôles complémentaires. Par exemple, une scène Personnage.tscn combine un nœud racine CharacterBody2D (mouvement) avec des enfants Sprite2D (apparence), CollisionShape2D (boîte de collision) et AnimationPlayer (animations). L'atout majeur des scènes est leur réutilisabilité : une scène d'ennemi peut être dupliquée dans l'éditeur ou générée dynamiquement en cours de partie via les méthodes preload(), instantiate() et add_child(), évitant ainsi toute duplication de code. 
+
+![Alt text](godot3.png)
+
 ### 2.3 L'arbre de scènes (Scene Tree)
+
+L'arbre de scènes structure l'ensemble des nœuds actifs d'un jeu selon une arborescence partant d'un nœud racine (Root Node). Les relations parent-enfant dictent le comportement spatial et logique : un enfant hérite des transformations (position, rotation) de son parent et est automatiquement détruit si ce dernier est supprimé. De plus, chaque nœud suit un cycle de vie précis rythmé par des fonctions automatiques (callbacks) : _init() à la création, _enter_tree() à l'insertion dans l'arbre, _ready() lorsque le nœud et ses enfants sont initialisés, _process(delta) à chaque image rendue, _physics_process(delta) à fréquence fixe pour la physique, et _exit_tree() lors du retrait.
+
+![Alt text](godot4.png)
+
 ### 2.4 Les signaux (Signals)
+
+Les signaux assurent une communication événementielle entre les nœuds sans créer de dépendances rigides (faible couplage). Plutôt que de vérifier constamment l'état d'un objet, un nœud émet un signal lorsqu'un événement survient (ex. : body_entered sur une zone ou timeout sur un chronomètre), et les nœuds abonnés exécutent une fonction en réaction. Par exemple, pour détecter un clic sur un bouton dans une interface, on connecte son signal intégré pressed à une méthode de réception :
+
+![Alt text](godot5.png)
+
+```gdscript
+extends Control 
+
+func _ready():
+
+    $Button.pressed.connect(_on_button_pressed)
+
+func _on_button_pressed():
+
+    print("Le bouton a été pressé !") 
+```
+
 ## 3. Langages de programmation et scripts
 ### 3.1 GDScript
 ### 3.2 Support de C#
