@@ -59,7 +59,7 @@ Les signaux assurent une communication événementielle entre les nœuds sans cr
 
 ![Alt text](godot5.png)
 
-```gdscript
+```GDScript
 extends Control 
 
 func _ready():
@@ -72,9 +72,47 @@ func _on_button_pressed():
 ```
 
 ## 3. Langages de programmation et scripts
+
+Pour programmer les comportements et les mécaniques d'un jeu, Godot prend officiellement en charge deux langages principaux : GDScript et C#.
+
 ### 3.1 GDScript
+
+GDScript est un langage orienté objet créé sur mesure pour Godot et directement intégré à son éditeur. Sa syntaxe claire, basée sur l'indentation obligatoire plutôt que sur les accolades, s'inspire fortement de Python. Toutefois, contrairement à Python qui est un langage généraliste nécessitant des bibliothèques externes, GDScript intègre nativement les types, les nœuds et les signaux du moteur. Il offre un typage progressif (dynamique par défaut ou statique optionnel). Ses principaux avantages sont sa prise en main rapide et l'absence de compilation manuelle. En revanche, il demeure exclusif à Godot, dispose d'un écosystème externe limité et s'avère moins performant que les langages compilés pour des calculs intensifs.
+
 ### 3.2 Support de C#
+
+Grâce à l'intégration de la plateforme .NET (via l'édition Godot .NET), les développeurs peuvent également écrire des scripts compilés en C# (fichiers .cs), idéalement à l'aide d'un éditeur externe comme Visual Studio Code. Contrairement au GDScript qui utilise le typage dynamique et la convention snake_case (move_and_slide()), C# impose un typage statique strict et adopte le PascalCase (MoveAndSlide()). C# est préférable pour les équipes expérimentées, les projets complexes nécessitant une architecture logicielle rigoureuse, les traitements gourmands en ressources ou l'accès aux vastes bibliothèques .NET. Sa principale limitation actuelle réside dans l'impossibilité d'exporter vers le Web sous Godot 4.
+
+![Alt text](godot6.png)
+
+| **Critère** | **GDScript** **(.gd)** | **C# (.cs)** |
+| --- | --- | --- |
+| **Syntaxe et typage** | **Inspirée de Python, typage progressif** | **Syntaxe C#, typage statique strict** |
+| **Convention de nommage** | **snake_case** **(ex.** **move_and_slide)** | **PascalCase** **(ex.** **MoveAndSlide)** |
+| **Exécution et éditeur** | **Interprété, éditeur intégré à Godot** | **Compilé (.NET), éditeur externe recommandé** |
+
 ### 3.3 Exemple de programmation
+
+Ce script GDScript, attaché à un nœud CharacterBody2D (accompagné d'un Sprite2D et d'un CollisionShape2D), permet de déplacer un personnage en 2D à l'aide des touches directionnelles :
+
+```GDScript
+extends CharacterBody2D 
+
+@export var vitesse: float = 300.0 
+
+func _physics_process(delta): 
+
+    var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") 
+
+    velocity = direction * vitesse 
+
+    move_and_slide() 
+```
+
+L'annotation @export expose la vitesse dans l'inspecteur. À chaque pas physique, Input.get_vector() capture les touches pressées pour calculer le vecteur velocity, tandis que move_and_slide() applique le mouvement en gérant automatiquement les collisions.
+
+![Alt text](godot7.png)
+
 ## 4. Création et gestion d'un projet
 ### 4.1 Interface de développement
 ### 4.2 Ressources et fichiers
