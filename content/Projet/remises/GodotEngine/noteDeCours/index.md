@@ -1,0 +1,158 @@
++++
+title = "Notes de cours"
+weight = 2
++++
+
+## 1. Introduction
+
+![Alt text](godot1.png)
+
+#### Qu'est-ce que Godot Engine ?
+
+Godot Engine est un moteur de développement de jeux vidéo gratuit et libre (open source), conçu pour créer des expériences interactives en deux dimensions (2D) comme en trois dimensions (3D). Il intègre un environnement de création complet regroupant des outils de conception visuelle, d'animation, de programmation et de gestion audio. Publié sous licence MIT, Godot se démarque par sa totale gratuité : les développeurs peuvent l'utiliser, le modifier et commercialiser leurs œuvres sans jamais payer de redevances. Pour coder les mécaniques de jeu, il supporte nativement le `GDScript` et le `C#`, ainsi que le `C++` via son système d'extensions. De plus, il facilite le déploiement multiplateforme vers Windows, macOS, Linux, Android, iOS et le Web.
+
+#### À quoi sert un moteur de jeu vidéo ?
+
+Un moteur de jeu vidéo est un cadre logiciel centralisant les technologies indispensables à la conception et à l'exécution d'un jeu. Sa pertinence réside dans le gain de temps considérable qu'il procure : au lieu de programmer manuellement les fondations techniques à partir de zéro, les créateurs s'appuient sur des systèmes déjà optimisés. Un moteur gère notamment :
+
+- **Le rendu graphique** : affichage des images, modèles 3D, lumières et effets visuels.
+
+- **La physique** : calcul des collisions, de la gravité et des trajectoires.
+
+- **L'audio** : lecture synchronisée des musiques et bruitages.
+
+- **Les entrées et l'exportation** : détection des commandes (clavier, souris, manette) et compilation vers diverses plateformes.
+
+Grâce à cette base robuste, les équipes peuvent concentrer leurs efforts sur la jouabilité et la direction artistique.
+
+## 2. Architecture et fonctionnement de Godot
+
+Godot repose sur une architecture modulaire articulée autour de quatre concepts clés qui favorisent la séparation des responsabilités et la réutilisation du code.
+
+### 2.1 Le système de nœuds (Nodes)
+
+Un nœud est la brique élémentaire d'un jeu dans Godot. Chaque nœud possède une responsabilité précise, des propriétés configurables dans l'inspecteur et la capacité d'accueillir un script. Organisés selon une hiérarchie d'héritage de classes, les nœuds se divisent en plusieurs familles : généraux (`Node`), 2D (`Node2D`), 3D (`Node3D`), physiques (`RigidBody2D`), d'interface (`Control`, `Button`) et audio (`AudioStreamPlayer`).
+
+- **`Sprite2D`** : affiche une image ou une texture 2D (propriétés : `texture`, `position`, `scale`).
+
+- **`Camera2D`** : définit la portion de l'écran visible par le joueur et suit ses déplacements.
+
+- **`CharacterBody2D`** : gère un personnage contrôlé par l'utilisateur ainsi que ses collisions via des méthodes intégrées comme `move_and_slide()`.
+
+![Alt text](godot2.png)
+
+### 2.2 Les scènes (Scenes)
+
+Une scène est un regroupement hiérarchique de nœuds enregistré dans un fichier (`.tscn`) pour former une entité complète et autonome. Alors que le nœud représente un composant isolé, la scène assemble plusieurs nœuds aux rôles complémentaires. Par exemple, une scène `Personnage.tscn` combine un nœud racine `CharacterBody2D` (mouvement) avec des enfants `Sprite2D` (apparence), `CollisionShape2D` (boîte de collision) et `AnimationPlayer` (animations). L'atout majeur des scènes est leur réutilisabilité : une scène d'ennemi peut être dupliquée dans l'éditeur ou générée dynamiquement en cours de partie via les méthodes `preload()`, `instantiate()` et `add_child()`, évitant ainsi toute duplication de code.
+
+![Alt text](godot3.png)
+
+### 2.3 L'arbre de scènes (Scene Tree)
+
+L'arbre de scènes structure l'ensemble des nœuds actifs d'un jeu selon une arborescence partant d'un nœud racine (`Root Node`). Les relations parent-enfant dictent le comportement spatial et logique : un enfant hérite des transformations (`position`, `rotation`) de son parent et est automatiquement détruit si ce dernier est supprimé. De plus, chaque nœud suit un cycle de vie précis rythmé par des fonctions automatiques (`callbacks`) : `_init()` à la création, `_enter_tree()` à l'insertion dans l'arbre, `_ready()` lorsque le nœud et ses enfants sont initialisés, `_process(delta)` à chaque image rendue, `_physics_process(delta)` à fréquence fixe pour la physique, et `_exit_tree()` lors du retrait.
+
+![Alt text](godot4.png)
+
+### 2.4 Les signaux (Signals)
+
+Les signaux assurent une communication événementielle entre les nœuds sans créer de dépendances rigides (faible couplage). Plutôt que de vérifier constamment l'état d'un objet, un nœud émet un signal lorsqu'un événement survient (ex. : `body_entered` sur une zone ou `timeout` sur un chronomètre), et les nœuds abonnés exécutent une fonction en réaction. Par exemple, pour détecter un clic sur un bouton dans une interface, on connecte son signal intégré `pressed` à une méthode de réception :
+
+![Alt text](godot5.png)
+
+```gdscript
+extends Control
+
+func _ready():
+
+    $Button.pressed.connect(_on_button_pressed)
+
+func _on_button_pressed():
+
+    print("Le bouton a été pressé !")
+```
+
+## 3. Langages de programmation et scripts
+
+Pour programmer les comportements et les mécaniques d'un jeu, Godot prend officiellement en charge deux langages principaux : `GDScript` et `C#`.
+
+### 3.1 GDScript
+
+`GDScript` est un langage orienté objet créé sur mesure pour Godot et directement intégré à son éditeur. Sa syntaxe claire, basée sur l'indentation obligatoire plutôt que sur les accolades, s'inspire fortement de Python. Toutefois, contrairement à Python qui est un langage généraliste nécessitant des bibliothèques externes, `GDScript` intègre nativement les types, les nœuds et les signaux du moteur. Il offre un typage progressif (dynamique par défaut ou statique optionnel). Ses principaux avantages sont sa prise en main rapide et l'absence de compilation manuelle. En revanche, il demeure exclusif à Godot, dispose d'un écosystème externe limité et s'avère moins performant que les langages compilés pour des calculs intensifs.
+
+### 3.2 Support de C#
+
+Grâce à l'intégration de la plateforme `.NET` (via l'édition Godot `.NET`), les développeurs peuvent également écrire des scripts compilés en `C#` (fichiers `.cs`), idéalement à l'aide d'un éditeur externe comme Visual Studio Code. Contrairement au `GDScript` qui utilise le typage dynamique et la convention `snake_case` (`move_and_slide()`), `C#` impose un typage statique strict et adopte le `PascalCase` (`MoveAndSlide()`). `C#` est préférable pour les équipes expérimentées, les projets complexes nécessitant une architecture logicielle rigoureuse, les traitements gourmands en ressources ou l'accès aux vastes bibliothèques `.NET`. Sa principale limitation actuelle réside dans l'impossibilité d'exporter vers le Web sous Godot 4.
+
+![Alt text](godot6.png)
+
+| **Critère** | **GDScript (`.gd`)** | **C# (`.cs`)** |
+| --- | --- | --- |
+| **Syntaxe et typage** | Inspirée de Python, typage progressif | Syntaxe C#, typage statique strict |
+| **Convention de nommage** | `snake_case` (ex. `move_and_slide`) | `PascalCase` (ex. `MoveAndSlide`) |
+| **Exécution et éditeur** | Interprété, éditeur intégré à Godot | Compilé (`.NET`), éditeur externe recommandé |
+
+### 3.3 Exemple de programmation
+
+Ce script `GDScript`, attaché à un nœud `CharacterBody2D` (accompagné d'un `Sprite2D` et d'un `CollisionShape2D`), permet de déplacer un personnage en 2D à l'aide des touches directionnelles :
+
+```gdscript
+extends CharacterBody2D
+
+@export var vitesse: float = 300.0
+
+func _physics_process(delta):
+
+    var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+
+    velocity = direction * vitesse
+
+    move_and_slide()
+```
+
+L'annotation @export expose la vitesse dans l'inspecteur. À chaque pas physique, Input.get_vector() capture les touches pressées pour calculer le vecteur velocity, tandis que move_and_slide() applique le mouvement en gérant automatiquement les collisions.
+
+![Alt text](godot7.png)
+
+## 4. Création et gestion d'un projet
+Godot propose un environnement de développement intégré regroupant l'ensemble des outils requis pour concevoir, tester et organiser un jeu vidéo.
+
+### 4.1 Interface de développement
+
+* **Gestionnaire de projets :** fenêtre d'accueil permettant de créer, importer ou ouvrir des projets en configurant leur répertoire et le moteur de rendu (`Forward+`, `Mobile` ou `Compatibility`) selon le matériel ciblé.
+* **Éditeurs 2D et 3D :** espaces visuels dédiés à l'assemblage des scènes, travaillant respectivement sur les axes X/Y (jeux de plateforme, interfaces) et X/Y/Z (caméras, éclairages, environnements tridimensionnels).
+* **Inspecteur de propriétés :** panneau permettant de modifier en temps réel les paramètres du nœud sélectionné (transformations, textures, physique) ainsi que les variables de script déclarées avec `@export`.
+* **Système de fichiers :** explorateur affichant l'arborescence réelle du projet depuis la racine `res://` pour naviguer, créer ou déplacer les fichiers.
+* **Débogueur :** outil d'analyse en cours d'exécution affichant les erreurs, les avertissements, les points d'arrêt (`breakpoints`), l'état des variables et le profileur de performances.
+
+![Alt text](godot8.png)
+
+![Alt text](godot9.png)
+
+### 4.2 Ressources et fichiers
+
+Les éléments multimédias d'un jeu sont traités comme des ressources (`Resources`) partageables entre plusieurs nœuds :
+
+* **Textures et images :** fichiers PNG, JPEG ou WebP utilisés pour habiller les personnages, décors, interfaces ou feuilles de sprites (`Sprite Sheets`).
+* **Sons et musiques :** fichiers WAV, Ogg Vorbis ou MP3 lus via les nœuds `AudioStreamPlayer` (et leurs variantes 2D/3D spatialisées) pour les bruitages et ambiances.
+* **Modèles 3D :** objets comprenant géométrie, matériaux, textures et squelettes d'animation, importés idéalement au format glTF 2.0 (ou FBX/OBJ) depuis des logiciels comme Blender.
+* **Polices et animations :** typographies (TTF, OTF) appliquées aux textes d'interface, et séquences animées pilotées par `AnimatedSprite2D`, `AnimationPlayer` ou `AnimationTree`.
+
+![Alt text](godot10.png)
+
+### 4.3 Gestion des ressources
+
+L'importation s'effectue par simple glisser-déposer dans le panneau `FileSystem`. Godot convertit alors automatiquement les fichiers dans un répertoire caché (`res://.godot/imported/`) selon des paramètres réglables (compression, mipmaps). Pour maintenir un projet propre et compatible avec un gestionnaire de versions comme Git, il est recommandé d'organiser les dossiers par catégories explicites (`scenes/`, `scripts/`, `assets/`). Enfin, la réutilisation optimise la mémoire : une même ressource ou scène peut être assignée dans l'inspecteur, chargée à la compilation avec `preload()` ou dynamiquement en cours de jeu avec `load()`.
+
+![Alt text](godot11.png)
+
+## 5. Développement de jeux 2D et 3D
+### 5.1 Physique et collisions
+### 5.2 Animation
+## 6. Exportation et déploiement multiplateforme
+### 6.1 Plateformes prises en charge
+### 6.2 Fonctionnement de l'exportation
+### 6.3 Limitations
+## 7. Avantages et limitations de Godot
+### 7.1 Comparaison avec les concurrents
+## 8. Conclusion
+## 9. Sources et références bibliographiques
