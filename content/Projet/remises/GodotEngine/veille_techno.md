@@ -111,11 +111,28 @@ Voici la réponse générée par ChatGPT :
 
 ### 4.1. Prompt
 
-<!-- À compléter -->
+Voici le troisième prompt envoyé au modèle : 
+
+> [!INFO]
+> **Sois bref, quelles sont les fonctionnalités les plus récentes de Godot qui pourraient modifier les méthodes de développement de jeux vidéos ?**
 
 ### 4.2. Réponse de ChatGPT
 
-<!-- À compléter -->
+Voici la réponse générée par ChatGPT :
+
+> [!INFO]- Réponse
+> La dernière version stable, **Godot 4.8, publiée le 10 décembre 2026**, introduit plusieurs fonctionnalités susceptibles de modifier les méthodes de développement de jeux vidéo. ([Source](https://godotengine.org/blog/release/))
+>
+> - **Texture Streaming** : chargement dynamique des textures selon la distance de la caméra, facilitant le développement de grandes scènes 3D tout en optimisant la mémoire vidéo.
+> - **Trail3D** : création native d'effets visuels, comme les traînées de projectiles, sans recourir à des extensions externes.
+> - **Visual Shader Subgraphs** : réutilisation de groupes de nœuds graphiques, favorisant la modularité et la maintenance des shaders.
+> - **Automatisation des SDK Android et Java** : simplification de la configuration et de l’exportation des jeux mobiles.
+> - **Modification des objets 2D pendant l’exécution** : accélération du prototypage et des tests.
+> - **Renommage intelligent des symboles** : simplification de la refactorisation du code, bien que cette fonctionnalité soit encore expérimentale. ([Source](https://godotengine.org/releases/4.8/))
+>
+> Ces innovations favorisent un développement plus rapide, modulaire et autonome, tout en réduisant la dépendance aux outils externes.
+>
+> **Source officielle** : [Godot 4.8 — Notes de publication](https://godotengine.org/releases/4.8/).
 
 ### 4.3. Réponse de Claude
 
@@ -136,11 +153,40 @@ Voici la réponse générée par ChatGPT :
 
 ### 5.1. Prompt
 
-<!-- À compléter -->
+Voici le quatrième prompt envoyé au modèle :
+
+> [!INFO]
+> **Sois bref, Quelle est la tendance actuelle de l'adoption de Godot dans l'industrie du jeu vidéo ? Existe-t-il des statistiques fiables sur son utilisation ?**
 
 ### 5.2. Réponse de ChatGPT
 
-<!-- À compléter -->
+Voici la réponse générée par ChatGPT :
+
+> [!INFO]- Réponse
+> En décembre 2026, **l’adoption de Godot est en forte croissance**, particulièrement auprès des développeurs indépendants. Son caractère open source, sa gratuité et sa légèreté favorisent son adoption, notamment depuis la controverse sur la tarification de Unity en 2023. ([Game Developer](https://www.gamedeveloper.com/programming/godot-adoption-is-rising-what-are-devs-enjoying-about-the-engine-))
+>
+> **Statistiques récentes**
+>
+> - **GDC (novembre 2026)** : 11 % des répondants travaillent dans des studios indépendants utilisant Godot, contre 7 % précédemment. ([GDC](https://gdconf.com/state-of-the-game-industry-november-2026/))
+> - **SteamDB** : le nombre de jeux développés avec Godot et publiés sur Steam augmente considérablement. ([SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot))
+>
+> | Année | Nombre de jeux |
+> |---|---:|
+> | 2022 | 324 |
+> | 2023 | 378 |
+> | 2024 | 832 |
+> | 2025 | 1388 |
+> | 2026 | 1920 |
+>
+> *Données du graphique généré par ChatGPT.*
+>
+> - **Godot Engine (mai 2026)** : environ deux millions de téléchargements par version stable. ([Godot Engine](https://godotengine.org/article/godot-growth-stats-2026/))
+>
+> **Fiabilité des données**
+>
+> Ces sources constituent des indicateurs crédibles, mais restent imparfaites. Les sondages reposent sur des échantillons, SteamDB se limite à Steam et Godot ne dispose pas de télémétrie intégrée permettant de mesurer précisément son nombre d’utilisateurs.
+>
+> **Conclusion** : Godot gagne rapidement en popularité, mais demeure minoritaire face à Unity et Unreal Engine, particulièrement dans les grands studios.
 
 ### 5.3. Réponse de Claude
 
