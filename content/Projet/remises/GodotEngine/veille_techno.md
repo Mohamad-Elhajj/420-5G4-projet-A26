@@ -3,17 +3,22 @@ title = "Veille technologique"
 weight = 1
 +++
 
-## 1. Premier prompt LLM utilisé
+## 1. Introduction et méthodologie
+
+<!-- À compléter : objectifs, modèles, version et modes utilisés. -->
+
+---
+
+## 2. Limitations de Godot Engine
+
+### 2.1. Prompt
 
 Voici le premier prompt envoyé au modèle :
 
 > [!INFO]
 >**Soit bref, quelles sont les limitations actuelles de Godot Engine par rapport aux moteurs concurrents comme Unity et Unreal Engine ?**
 
-
----
-
-## 2. Réponse du modèle (ChatGPT)
+### 2.2. Réponse de ChatGPT
 
 Voici la réponse générée par ChatGPT :
 
@@ -49,20 +54,30 @@ Voici la réponse générée par ChatGPT :
 >
 >La principale faiblesse de Godot reste son écosystème moins développé et ses capacités 3D moins avancées.
 
+### 2.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 2.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 2.5. Audit des citations
+
+<!-- À compléter -->
 
 ---
 
-## 3. Deuxième prompt LLM utilisé
+## 3. Exportation multiplateforme
+
+### 3.1. Prompt
 
 Voici le deuxième prompt envoyé au modèle :
 
 > [!INFO]
 >**Soit bref, quelles améliorations ont été apportées à l'exportation des jeux vers Windows, Linux, macOS, Android, iOS et le Web ?**
 
-
----
-
-## 4. Réponse du modèle (ChatGPT)
+### 3.2. Réponse de ChatGPT
 
 Voici la réponse générée par ChatGPT :
 
@@ -78,23 +93,105 @@ Voici la réponse générée par ChatGPT :
 >
 >**En résumé** : Godot facilite davantage la création et la distribution d'un même jeu sur plusieurs plateformes grâce à ses modèles d'exportation et à une >meilleure compatibilité matérielle.
 
-## 3. Analyse des réponses
+### 3.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 3.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 3.5. Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 4. Fonctionnalités récentes de Godot
+
+### 4.1. Prompt
+
+<!-- À compléter -->
+
+### 4.2. Réponse de ChatGPT
+
+<!-- À compléter -->
+
+### 4.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 4.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 4.5 Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 5. Adoption de Godot dans l'industrie
+
+
+### 5.1. Prompt
+
+<!-- À compléter -->
+
+### 5.2. Réponse de ChatGPT
+
+<!-- À compléter -->
+
+### 5.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 5.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 5.5 Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 6. Analyse globale et comparaison méthodologique
 
 Les réponses obtenues à l'aide du LLM sont suffisamment développées pour donner une bonne vue d'ensemble de Godot Engine et de ses principales caractéristiques.
 
 Cependant, pour obtenir des informations plus précises, détaillées et fiables, il serait préférable d'effectuer des recherches supplémentaires sur Google, en privilégiant notamment la documentation officielle de Godot Engine.
 
-## 4. Sources retenues pour les notes de cours
+<!-- Compléter avec la comparaison méthodologique globale. -->
+
+---
+
+## 7. Source Pivot
+
+<!-- À compléter -->
+
+---
+
+## 8. Plan de recherche
+
+<!-- À compléter : étendue, profondeur et délimitation du sujet -->
+
+---
+
+## 9. Sources retenues pour les notes de cours
+
 Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources documentaires et pédagogiques, chacune apportant une contribution spécifique aux informations présentées. La documentation officielle de Godot Engine constitue notre principale source de référence, puisqu'elle fournit des explications détaillées sur les fonctionnalités du moteur, ses outils, ses langages de programmation et ses différentes options d'exportation. Nous avons également consulté des travaux de recherche universitaires de niveau baccalauréat afin d'approfondir certains aspects techniques et de mieux comprendre les avantages et les limitations de Godot par rapport aux autres moteurs de jeu, notamment Unity et Unreal Engine. Enfin, un article spécialisé a été retenu pour apporter un point de vue complémentaire sur l'utilisation et l'évolution du moteur. L'ensemble de ces sources a été choisi pour leur pertinence, leur fiabilité et leur complémentarité, afin de produire des notes de cours claires, précises et adaptées au niveau attendu.
 
-## 5. Sources réseaux sociaux / YouTube
+---
+
+## 10. Sources réseaux sociaux / YouTube
 
 > [!INFO]-Une Chaîne sur godot
 > https://www.youtube.com/channel/UCxboW7x0jZqFdvMdCFKTMsQ
 
 Dans cette chaîne, on apprend comment fonctionne Godot de façon claire et concrète. Au lieu de juste expliquer la théorie, les vidéos montrent directement l'éditeur et construisent un vrai projet étape par étape, ce qui aide à comprendre comment on crée un jeu. Ce que j'ai trouvé intéressant, c'est que la chaîne ne s'adresse pas seulement aux experts : elle est recommandée aux débutants, et il y a même un tutoriel interactif gratuit pour apprendre le GDScript, le langage de Godot. Les explications sont simples, même si le sujet peut sembler compliqué. On voit du code, des manipulations réelles et des projets complets, donc la théorie devient plus vivante. En gros, cette chaîne nous a surtout aidées à voir comment Godot s'utilise en vrai, et elle complète bien les cours plus théoriques
 
-## 6. Synthèse
+## 11. Synthèse
 
 Cette veille technologique nous a permis de mieux comprendre les aspects techniques, comparatifs et pédagogiques liés à Godot Engine. Les ressources consultées (réponses du LLM, documentation officielle, travaux universitaires, article spécialisé et chaîne YouTube) nous ont offert un ensemble cohérent d'explications, allant des limitations du moteur par rapport à Unity et Unreal Engine jusqu'aux améliorations récentes de l'exportation multiplateforme. La chaîne YouTube retenue montre que Godot est accessible aux débutants et facile à apprendre grâce à des tutoriels concrets et à des projets guidés.
 
