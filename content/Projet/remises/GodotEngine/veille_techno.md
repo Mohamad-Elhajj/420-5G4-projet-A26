@@ -136,7 +136,28 @@ Voici la réponse générée par ChatGPT :
 
 ### 4.3. Réponse de Claude
 
-<!-- À compléter -->
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> Voici ce qui change le plus dans Godot, entre la version stable 4.7 (juin 2026) et la 4.8 qui arrive.
+>
+> **Godot 4.7 (stable)**
+>
+> - AreaLight3D permet des lumières rectangulaires en temps réel, par exemple pour des écrans lumineux ou des fenêtres, sans passer par des matériaux émissifs et la GI. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - La sortie HDR est prise en charge en 2D et en 3D sur Windows, macOS, iOS, visionOS et Linux (Wayland uniquement). ([Phoronix](https://www.phoronix.com/news/Godot-4.7-Released))
+> - Le nouvel Asset Store intégré à l'éditeur remplace l'Asset Library. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - GABE, l'environnement de build Android, est stable : on peut exporter et publier un jeu directement depuis un appareil Android. Cela ouvre la création de jeux sur mobile ou casque XR. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - Les aperçus de shaders sont intégrés au code, et les nœuds Control ont des propriétés de décalage de transformation pour animer l'interface sans casser les layouts. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+>
+> **Godot 4.8 (en bêta, fonctionnalités gelées)**
+>
+> - Trail3D est un nœud de traînées visuelles. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-4/#export-automate-android--java-sdk-setup))
+> - Le renommage de symboles arrive dans l'éditeur de code. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/))
+> - AccessKit est étendu à iOS et Android pour l'accessibilité. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/))
+>
+> Côté plateformes, un exemple officiel Microsoft permet d'intégrer GDK et PlayFab pour développer pour Xbox, avec le support de Godot .NET. ([Microsoft](https://developer.microsoft.com/en-us/games/articles/2026/07/xbox-godot-sample-v0-2-0/))
+>
+> Mon dernier résultat sur la 4.8 date de la phase bêta. Je n'ai pas confirmé sa sortie finale, donc il vaut mieux vérifier sur godotengine.org.
 
 ### 4.4. Analyse et comparaison des réponses
 
@@ -190,7 +211,21 @@ Voici la réponse générée par ChatGPT :
 
 ### 5.3. Réponse de Claude
 
-<!-- À compléter -->
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> **Tendance : forte croissance, surtout chez les petits studios indépendants.**
+>
+> - Le nombre de jeux Godot sortis sur Steam est passé d'environ 375 en 2023 à 819 en 2024, puis 1 229 en 2025 (via SteamDB). Un autre rapport donne des chiffres un peu plus élevés, 1 380 pour 2025, et plus de 900 jeux sortis à la mi-2026. Les données SteamDB sont approximatives et varient selon leur algorithme. ([Inkl](https://www.inkl.com/news/steam-stats-for-slay-the-spire-2-s-engine-godot-show-strong-signs-of-exponential-growth), [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+> - Lors de la GMTK Game Jam 2026, Godot a été le moteur le plus utilisé, avec 47 % des 10 511 jeux. Il a aussi été utilisé par 25 % des participants à la Global Game Jam 2026. ([Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/), [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+> - Selon l'enquête GDC 2026 (plus de 2 300 professionnels), Unreal est le moteur principal de 42 % des répondants, Unity de 30 %, et Godot a gagné du terrain auprès des nouveaux studios indépendants (11 %), mais beaucoup moins auprès des studios établis. ([GDC](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/))
+> - Côté vitrine, Slay the Spire 2 a été entièrement développé avec Godot, MegaCrit ayant quitté Unity après la polémique sur les frais de licence. ([Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+>
+> **Fiabilité des statistiques**
+>
+> - Les mesures les plus solides viennent de SteamDB, des game jams et de l'enquête GDC.
+> - Le rapport de croissance de la fondation Godot lui-même reconnaît que sa mesure est approximative : environ 3 millions d'installations cumulées sur Steam et Google Play en février 2026, doublons de téléchargement compris. ([Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/))
+> - Aucune source ne couvre tout le secteur, y compris les studios qui ne publient pas sur Steam. Les gros studios AA et AAA restent peu mesurés.
 
 ### 5.4. Analyse et comparaison des réponses
 
