@@ -3,17 +3,22 @@ title = "Veille technologique"
 weight = 1
 +++
 
-## 1. Premier prompt LLM utilisé
+## 1. Introduction et méthodologie
+
+<!-- À compléter : objectifs, modèles, version et modes utilisés. -->
+
+---
+
+## 2. Limitations de Godot Engine
+
+### 2.1. Prompt
 
 Voici le premier prompt envoyé au modèle :
 
 > [!INFO]
 >**Soit bref, quelles sont les limitations actuelles de Godot Engine par rapport aux moteurs concurrents comme Unity et Unreal Engine ?**
 
-
----
-
-## 2. Réponse du modèle (ChatGPT)
+### 2.2. Réponse de ChatGPT
 
 Voici la réponse générée par ChatGPT :
 
@@ -49,20 +54,30 @@ Voici la réponse générée par ChatGPT :
 >
 >La principale faiblesse de Godot reste son écosystème moins développé et ses capacités 3D moins avancées.
 
+### 2.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 2.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 2.5. Audit des citations
+
+<!-- À compléter -->
 
 ---
 
-## 3. Deuxième prompt LLM utilisé
+## 3. Exportation multiplateforme
+
+### 3.1. Prompt
 
 Voici le deuxième prompt envoyé au modèle :
 
 > [!INFO]
 >**Soit bref, quelles améliorations ont été apportées à l'exportation des jeux vers Windows, Linux, macOS, Android, iOS et le Web ?**
 
-
----
-
-## 4. Réponse du modèle (ChatGPT)
+### 3.2. Réponse de ChatGPT
 
 Voici la réponse générée par ChatGPT :
 
@@ -78,23 +93,186 @@ Voici la réponse générée par ChatGPT :
 >
 >**En résumé** : Godot facilite davantage la création et la distribution d'un même jeu sur plusieurs plateformes grâce à ses modèles d'exportation et à une >meilleure compatibilité matérielle.
 
-## 3. Analyse des réponses
+### 3.3. Réponse de Claude
+
+<!-- À compléter -->
+
+### 3.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 3.5. Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 4. Fonctionnalités récentes de Godot
+
+### 4.1. Prompt
+
+Voici le troisième prompt envoyé au modèle : 
+
+> [!INFO]
+> **Sois bref, quelles sont les fonctionnalités les plus récentes de Godot qui pourraient modifier les méthodes de développement de jeux vidéos ?**
+
+### 4.2. Réponse de ChatGPT
+
+Voici la réponse générée par ChatGPT :
+
+> [!INFO]- Réponse
+> La dernière version stable, **Godot 4.8, publiée le 10 décembre 2026**, introduit plusieurs fonctionnalités susceptibles de modifier les méthodes de développement de jeux vidéo. ([Source](https://godotengine.org/blog/release/))
+>
+> - **Texture Streaming** : chargement dynamique des textures selon la distance de la caméra, facilitant le développement de grandes scènes 3D tout en optimisant la mémoire vidéo.
+> - **Trail3D** : création native d'effets visuels, comme les traînées de projectiles, sans recourir à des extensions externes.
+> - **Visual Shader Subgraphs** : réutilisation de groupes de nœuds graphiques, favorisant la modularité et la maintenance des shaders.
+> - **Automatisation des SDK Android et Java** : simplification de la configuration et de l’exportation des jeux mobiles.
+> - **Modification des objets 2D pendant l’exécution** : accélération du prototypage et des tests.
+> - **Renommage intelligent des symboles** : simplification de la refactorisation du code, bien que cette fonctionnalité soit encore expérimentale. ([Source](https://godotengine.org/releases/4.8/))
+>
+> Ces innovations favorisent un développement plus rapide, modulaire et autonome, tout en réduisant la dépendance aux outils externes.
+>
+> **Source officielle** : [Godot 4.8 — Notes de publication](https://godotengine.org/releases/4.8/).
+
+### 4.3. Réponse de Claude
+
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> Voici ce qui change le plus dans Godot, entre la version stable 4.7 (juin 2026) et la 4.8 qui arrive.
+>
+> **Godot 4.7 (stable)**
+>
+> - AreaLight3D permet des lumières rectangulaires en temps réel, par exemple pour des écrans lumineux ou des fenêtres, sans passer par des matériaux émissifs et la GI. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - La sortie HDR est prise en charge en 2D et en 3D sur Windows, macOS, iOS, visionOS et Linux (Wayland uniquement). ([Phoronix](https://www.phoronix.com/news/Godot-4.7-Released))
+> - Le nouvel Asset Store intégré à l'éditeur remplace l'Asset Library. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - GABE, l'environnement de build Android, est stable : on peut exporter et publier un jeu directement depuis un appareil Android. Cela ouvre la création de jeux sur mobile ou casque XR. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+> - Les aperçus de shaders sont intégrés au code, et les nœuds Control ont des propriétés de décalage de transformation pour animer l'interface sans casser les layouts. ([AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/))
+>
+> **Godot 4.8 (en bêta, fonctionnalités gelées)**
+>
+> - Trail3D est un nœud de traînées visuelles. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-4/#export-automate-android--java-sdk-setup))
+> - Le renommage de symboles arrive dans l'éditeur de code. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/))
+> - AccessKit est étendu à iOS et Android pour l'accessibilité. ([Godot Engine](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/))
+>
+> Côté plateformes, un exemple officiel Microsoft permet d'intégrer GDK et PlayFab pour développer pour Xbox, avec le support de Godot .NET. ([Microsoft](https://developer.microsoft.com/en-us/games/articles/2026/07/xbox-godot-sample-v0-2-0/))
+>
+> Mon dernier résultat sur la 4.8 date de la phase bêta. Je n'ai pas confirmé sa sortie finale, donc il vaut mieux vérifier sur godotengine.org.
+
+### 4.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 4.5 Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 5. Adoption de Godot dans l'industrie
+
+
+### 5.1. Prompt
+
+Voici le quatrième prompt envoyé au modèle :
+
+> [!INFO]
+> **Sois bref, Quelle est la tendance actuelle de l'adoption de Godot dans l'industrie du jeu vidéo ? Existe-t-il des statistiques fiables sur son utilisation ?**
+
+### 5.2. Réponse de ChatGPT
+
+Voici la réponse générée par ChatGPT :
+
+> [!INFO]- Réponse
+> En décembre 2026, **l’adoption de Godot est en forte croissance**, particulièrement auprès des développeurs indépendants. Son caractère open source, sa gratuité et sa légèreté favorisent son adoption, notamment depuis la controverse sur la tarification de Unity en 2023. ([Game Developer](https://www.gamedeveloper.com/programming/godot-adoption-is-rising-what-are-devs-enjoying-about-the-engine-))
+>
+> **Statistiques récentes**
+>
+> - **GDC (novembre 2026)** : 11 % des répondants travaillent dans des studios indépendants utilisant Godot, contre 7 % précédemment. ([GDC](https://gdconf.com/state-of-the-game-industry-november-2026/))
+> - **SteamDB** : le nombre de jeux développés avec Godot et publiés sur Steam augmente considérablement. ([SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot))
+>
+> | Année | Nombre de jeux |
+> |---|---:|
+> | 2022 | 324 |
+> | 2023 | 378 |
+> | 2024 | 832 |
+> | 2025 | 1388 |
+> | 2026 | 1920 |
+>
+> *Données du graphique généré par ChatGPT.*
+>
+> - **Godot Engine (mai 2026)** : environ deux millions de téléchargements par version stable. ([Godot Engine](https://godotengine.org/article/godot-growth-stats-2026/))
+>
+> **Fiabilité des données**
+>
+> Ces sources constituent des indicateurs crédibles, mais restent imparfaites. Les sondages reposent sur des échantillons, SteamDB se limite à Steam et Godot ne dispose pas de télémétrie intégrée permettant de mesurer précisément son nombre d’utilisateurs.
+>
+> **Conclusion** : Godot gagne rapidement en popularité, mais demeure minoritaire face à Unity et Unreal Engine, particulièrement dans les grands studios.
+
+### 5.3. Réponse de Claude
+
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> **Tendance : forte croissance, surtout chez les petits studios indépendants.**
+>
+> - Le nombre de jeux Godot sortis sur Steam est passé d'environ 375 en 2023 à 819 en 2024, puis 1 229 en 2025 (via SteamDB). Un autre rapport donne des chiffres un peu plus élevés, 1 380 pour 2025, et plus de 900 jeux sortis à la mi-2026. Les données SteamDB sont approximatives et varient selon leur algorithme. ([Inkl](https://www.inkl.com/news/steam-stats-for-slay-the-spire-2-s-engine-godot-show-strong-signs-of-exponential-growth), [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+> - Lors de la GMTK Game Jam 2026, Godot a été le moteur le plus utilisé, avec 47 % des 10 511 jeux. Il a aussi été utilisé par 25 % des participants à la Global Game Jam 2026. ([Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/), [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+> - Selon l'enquête GDC 2026 (plus de 2 300 professionnels), Unreal est le moteur principal de 42 % des répondants, Unity de 30 %, et Godot a gagné du terrain auprès des nouveaux studios indépendants (11 %), mais beaucoup moins auprès des studios établis. ([GDC](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/))
+> - Côté vitrine, Slay the Spire 2 a été entièrement développé avec Godot, MegaCrit ayant quitté Unity après la polémique sur les frais de licence. ([Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows))
+>
+> **Fiabilité des statistiques**
+>
+> - Les mesures les plus solides viennent de SteamDB, des game jams et de l'enquête GDC.
+> - Le rapport de croissance de la fondation Godot lui-même reconnaît que sa mesure est approximative : environ 3 millions d'installations cumulées sur Steam et Google Play en février 2026, doublons de téléchargement compris. ([Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/))
+> - Aucune source ne couvre tout le secteur, y compris les studios qui ne publient pas sur Steam. Les gros studios AA et AAA restent peu mesurés.
+
+### 5.4. Analyse et comparaison des réponses
+
+<!-- À compléter -->
+
+### 5.5 Audit des citations
+
+<!-- À compléter -->
+
+---
+
+## 6. Analyse globale et comparaison méthodologique
 
 Les réponses obtenues à l'aide du LLM sont suffisamment développées pour donner une bonne vue d'ensemble de Godot Engine et de ses principales caractéristiques.
 
 Cependant, pour obtenir des informations plus précises, détaillées et fiables, il serait préférable d'effectuer des recherches supplémentaires sur Google, en privilégiant notamment la documentation officielle de Godot Engine.
 
-## 4. Sources retenues pour les notes de cours
+<!-- Compléter avec la comparaison méthodologique globale. -->
+
+---
+
+## 7. Source Pivot
+
+<!-- À compléter -->
+
+---
+
+## 8. Plan de recherche
+
+<!-- À compléter : étendue, profondeur et délimitation du sujet -->
+
+---
+
+## 9. Sources retenues pour les notes de cours
+
 Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources documentaires et pédagogiques, chacune apportant une contribution spécifique aux informations présentées. La documentation officielle de Godot Engine constitue notre principale source de référence, puisqu'elle fournit des explications détaillées sur les fonctionnalités du moteur, ses outils, ses langages de programmation et ses différentes options d'exportation. Nous avons également consulté des travaux de recherche universitaires de niveau baccalauréat afin d'approfondir certains aspects techniques et de mieux comprendre les avantages et les limitations de Godot par rapport aux autres moteurs de jeu, notamment Unity et Unreal Engine. Enfin, un article spécialisé a été retenu pour apporter un point de vue complémentaire sur l'utilisation et l'évolution du moteur. L'ensemble de ces sources a été choisi pour leur pertinence, leur fiabilité et leur complémentarité, afin de produire des notes de cours claires, précises et adaptées au niveau attendu.
 
-## 5. Sources réseaux sociaux / YouTube
+---
+
+## 10. Sources réseaux sociaux / YouTube
 
 > [!INFO]-Une Chaîne sur godot
 > https://www.youtube.com/channel/UCxboW7x0jZqFdvMdCFKTMsQ
 
 Dans cette chaîne, on apprend comment fonctionne Godot de façon claire et concrète. Au lieu de juste expliquer la théorie, les vidéos montrent directement l'éditeur et construisent un vrai projet étape par étape, ce qui aide à comprendre comment on crée un jeu. Ce que j'ai trouvé intéressant, c'est que la chaîne ne s'adresse pas seulement aux experts : elle est recommandée aux débutants, et il y a même un tutoriel interactif gratuit pour apprendre le GDScript, le langage de Godot. Les explications sont simples, même si le sujet peut sembler compliqué. On voit du code, des manipulations réelles et des projets complets, donc la théorie devient plus vivante. En gros, cette chaîne nous a surtout aidées à voir comment Godot s'utilise en vrai, et elle complète bien les cours plus théoriques
 
-## 6. Synthèse
+## 11. Synthèse
 
 Cette veille technologique nous a permis de mieux comprendre les aspects techniques, comparatifs et pédagogiques liés à Godot Engine. Les ressources consultées (réponses du LLM, documentation officielle, travaux universitaires, article spécialisé et chaîne YouTube) nous ont offert un ensemble cohérent d'explications, allant des limitations du moteur par rapport à Unity et Unreal Engine jusqu'aux améliorations récentes de l'exportation multiplateforme. La chaîne YouTube retenue montre que Godot est accessible aux débutants et facile à apprendre grâce à des tutoriels concrets et à des projets guidés.
 
