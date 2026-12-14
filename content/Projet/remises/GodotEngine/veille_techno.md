@@ -17,8 +17,8 @@ Nous souhaitons également faire une introduction à GDScript, le principal lang
 
 Pour commencer notre veille technologique, nous avons posé quatre questions à deux LLM différents, ChatGPT et Claude. Le but d'utiliser deux LLM est de pouvoir comparer leurs réponses, de repérer les différences entre les informations obtenues et d'évaluer leur fiabilité tout en diversifiant nos sources d'information.
 
-**Pour les prompts 1 et 2 :**
- 
+> [!INFO]- Modèles utilisés pour les prompts 1 et 2
+>
 > | Critère | ChatGPT | Claude |
 > |---|---|---|
 > | Entreprise | OpenAI | Anthropic |
@@ -27,8 +27,8 @@ Pour commencer notre veille technologique, nous avons posé quatre questions à 
 > | Recherche Web | À compléter | À compléter |
 > | Date de consultation | À compléter | À compléter |
 
-**Pour les Prompts 3 et 4 :**
- 
+> [!INFO]- Modèles utilisés pour les prompts 3 et 4
+>
 > | Critère | ChatGPT | Claude |
 > |---|---|---|
 > | Entreprise | OpenAI | Anthropic |
@@ -220,22 +220,22 @@ Les deux réponses donnent une bonne vue d'ensemble, surtout si l'on considère 
 
 Afin de vérifier la fiabilité des informations obtenues, nous avons consulté les sources citées par les deux LLM.
 
-#### Sources de ChatGPT
+> [!INFO]- Sources de ChatGPT (2 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Blog officiel de Godot](https://godotengine.org/blog/release/) | Confirme la sortie de Godot 4.8 le 10 décembre 2026. |
+> | [Notes de publication de Godot 4.8](https://godotengine.org/releases/4.8/) | Confirment les six fonctionnalités présentées par ChatGPT, y compris le caractère expérimental du renommage des symboles. |
 
-| Source | Résultat de la vérification |
-|---|---|
-| [Blog officiel de Godot](https://godotengine.org/blog/release/) | Confirme la sortie de Godot 4.8 le 10 décembre 2026. |
-| [Notes de publication de Godot 4.8](https://godotengine.org/releases/4.8/) | Confirment les six fonctionnalités présentées par ChatGPT, y compris le caractère expérimental du renommage des symboles. |
-
-#### Sources de Claude
-
-| Source | Résultat de la vérification |
-|---|---|
-| [AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/) | Confirme les nouveautés présentées concernant Godot 4.7. |
-| [Phoronix](https://www.phoronix.com/news/Godot-4.7-Released) | Confirme les informations concernant le support du HDR. |
-| [Godot 4.8 dev 4](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-4/#export-automate-android--java-sdk-setup) | Confirme l'existence de Trail3D, mais le lien redirige vers une autre section de l'article. |
-| [Godot 4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/) | Confirme le renommage des symboles et l'intégration d'AccessKit sur iOS et Android. Cependant, l'article date du 29 septembre 2026, avant la sortie officielle de Godot 4.8. |
-| [Microsoft](https://developer.microsoft.com/en-us/games/articles/2026/07/xbox-godot-sample-v0-2-0/) | Confirme l'intégration de GDK, PlayFab et le support de C#. Cependant, l'article concerne le développement pour Xbox sur PC et non directement pour les consoles Xbox. |
+> [!INFO]- Sources de Claude (5 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/) | Confirme les nouveautés présentées concernant Godot 4.7. |
+> | [Phoronix](https://www.phoronix.com/news/Godot-4.7-Released) | Confirme les informations concernant le support du HDR. |
+> | [Godot 4.8 dev 4](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-4/#export-automate-android--java-sdk-setup) | Confirme l'existence de Trail3D, mais le lien redirige vers une autre section de l'article. |
+> | [Godot 4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/) | Confirme le renommage des symboles et l'intégration d'AccessKit sur iOS et Android. Cependant, l'article date du 29 septembre 2026, avant la sortie officielle de Godot 4.8. |
+> | [Microsoft](https://developer.microsoft.com/en-us/games/articles/2026/07/xbox-godot-sample-v0-2-0/) | Confirme l'intégration de GDK, PlayFab et le support de C#. Cependant, l'article concerne le développement pour Xbox sur PC et non directement pour les consoles Xbox. |
 
 #### Conclusion de l'audit
 
@@ -331,23 +331,23 @@ L'article [Godot usage and engine growth](https://godotengine.org/article/godot-
 
 Afin de vérifier la fiabilité des statistiques présentées par les deux LLM, nous avons consulté les sources citées dans leurs réponses.
 
-#### Sources de ChatGPT
+> [!INFO]- Sources de ChatGPT (4 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Game Developer](https://www.gamedeveloper.com/programming/godot-adoption-is-rising-what-are-devs-enjoying-about-the-engine-) | Confirme la croissance de Godot depuis la controverse concernant la tarification de Unity en 2023, ainsi que l'intérêt des développeurs pour la légèreté du moteur. |
+> | [GDC - Novembre 2026](https://gdconf.com/state-of-the-game-industry-november-2026/) | Confirme les statistiques de 11 % contre 7 % précédemment. Ces chiffres concernent les répondants travaillant dans des studios indépendants utilisant Godot et non l'ensemble de l'industrie. |
+> | [SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot) | Confirme la croissance du nombre de jeux développés avec Godot et publiés sur Steam. On remarque de légères différences avec les chiffres présentés par ChatGPT. |
+> | [Godot Engine](https://godotengine.org/article/godot-growth-stats-2026/) | Confirme les quelque deux millions de téléchargements par version ainsi que l'absence de télémétrie intégrée au moteur. Il ne s'agit toutefois pas de deux millions d'utilisateurs uniques. |
 
-| Source | Résultat de la vérification |
-|---|---|
-| [Game Developer](https://www.gamedeveloper.com/programming/godot-adoption-is-rising-what-are-devs-enjoying-about-the-engine-) | Confirme la croissance de Godot depuis la controverse concernant la tarification de Unity en 2023, ainsi que l'intérêt des développeurs pour la légèreté du moteur. |
-| [GDC - Novembre 2026](https://gdconf.com/state-of-the-game-industry-november-2026/) | Confirme les statistiques de 11 % contre 7 % précédemment. Ces chiffres concernent les répondants travaillant dans des studios indépendants utilisant Godot et non l'ensemble de l'industrie. |
-| [SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot) | Confirme la croissance du nombre de jeux développés avec Godot et publiés sur Steam. On remarque de légères différences avec les chiffres présentés par ChatGPT. |
-| [Godot Engine](https://godotengine.org/article/godot-growth-stats-2026/) | Confirme les quelque deux millions de téléchargements par version ainsi que l'absence de télémétrie intégrée au moteur. Il ne s'agit toutefois pas de deux millions d'utilisateurs uniques. |
-
-#### Sources de Claude
-
-| Source | Résultat de la vérification |
-|---|---|
-| [Inkl](https://www.inkl.com/news/steam-stats-for-slay-the-spire-2-s-engine-godot-show-strong-signs-of-exponential-growth) | Confirme les statistiques de 375 jeux en 2023, 819 en 2024 et 1229 en 2025. Il s'agit toutefois de données antérieures à celles actuellement disponibles sur SteamDB. |
-| [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows) | Confirme les 1380 jeux publiés en 2025, le dépassement des 900 jeux à la mi-2026, les 25 % de participants à la Global Game Jam 2026 ainsi que l'utilisation de Godot pour Slay the Spire 2. |
-| [Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/) | Confirme les statistiques concernant la GMTK Game Jam 2026. L'article mentionne également les trois millions d'installations sur Steam et Google Play, mais ne précise pas ce qu'il entend par « doublons ». |
-| [GDC - Rapport 2026](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/) | Confirme les statistiques présentées par Claude concernant Unreal Engine, Unity et Godot. Cependant, ChatGPT utilise un rapport plus récent, publié en novembre 2026. |
+> [!INFO]- Sources de Claude (4 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Inkl](https://www.inkl.com/news/steam-stats-for-slay-the-spire-2-s-engine-godot-show-strong-signs-of-exponential-growth) | Confirme les statistiques de 375 jeux en 2023, 819 en 2024 et 1229 en 2025. Il s'agit toutefois de données antérieures à celles actuellement disponibles sur SteamDB. |
+> | [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows) | Confirme les 1380 jeux publiés en 2025, le dépassement des 900 jeux à la mi-2026, les 25 % de participants à la Global Game Jam 2026 ainsi que l'utilisation de Godot pour Slay the Spire 2. |
+> | [Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/) | Confirme les statistiques concernant la GMTK Game Jam 2026. L'article mentionne également les trois millions d'installations sur Steam et Google Play, mais ne précise pas ce qu'il entend par « doublons ». |
+> | [GDC - Rapport 2026](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/) | Confirme les statistiques présentées par Claude concernant Unreal Engine, Unity et Godot. Cependant, ChatGPT utilise un rapport plus récent, publié en novembre 2026. |
 
 #### Conclusion de l'audit
 
@@ -415,8 +415,8 @@ Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources do
 
 > [!INFO]-Une Chaîne sur godot
 > https://www.youtube.com/channel/UCxboW7x0jZqFdvMdCFKTMsQ
-
-Dans cette chaîne, on apprend comment fonctionne Godot de façon claire et concrète. Au lieu de juste expliquer la théorie, les vidéos montrent directement l'éditeur et construisent un vrai projet étape par étape, ce qui aide à comprendre comment on crée un jeu. Ce que j'ai trouvé intéressant, c'est que la chaîne ne s'adresse pas seulement aux experts : elle est recommandée aux débutants, et il y a même un tutoriel interactif gratuit pour apprendre le GDScript, le langage de Godot. Les explications sont simples, même si le sujet peut sembler compliqué. On voit du code, des manipulations réelles et des projets complets, donc la théorie devient plus vivante. En gros, cette chaîne nous a surtout aidées à voir comment Godot s'utilise en vrai, et elle complète bien les cours plus théoriques
+>
+> Dans cette chaîne, on apprend comment fonctionne Godot de façon claire et concrète. Au lieu de juste expliquer la théorie, les vidéos montrent directement l'éditeur et construisent un vrai projet étape par étape, ce qui aide à comprendre comment on crée un jeu. Ce que j'ai trouvé intéressant, c'est que la chaîne ne s'adresse pas seulement aux experts : elle est recommandée aux débutants, et il y a même un tutoriel interactif gratuit pour apprendre le GDScript, le langage de Godot. Les explications sont simples, même si le sujet peut sembler compliqué. On voit du code, des manipulations réelles et des projets complets, donc la théorie devient plus vivante. En gros, cette chaîne nous a surtout aidées à voir comment Godot s'utilise en vrai, et elle complète bien les cours plus théoriques
 
 ## 11. Synthèse
 
