@@ -22,10 +22,10 @@ Pour commencer notre veille technologique, nous avons posé quatre questions à 
 > | Critère | ChatGPT | Claude |
 > |---|---|---|
 > | Entreprise | OpenAI | Anthropic |
-> | Modèle et version | À compléter | À compléter |
-> | Mode réflexion | À compléter | À compléter |
-> | Recherche Web | À compléter | À compléter |
-> | Date de consultation | À compléter | À compléter |
+> | Modèle et version | GPT-6.2 | Sonnet 5.5 |
+> | Mode réflexion | High | Extra |
+> | Recherche Web | Activée | Activée |
+> | Date de consultation | 7 décembre 2026 | 14 décembre 2026 |
 
 > [!INFO]- Modèles utilisés pour les prompts 3 et 4
 >
@@ -50,8 +50,17 @@ Nous avons choisi quatre questions afin d'aborder différents aspects de Godot E
 
 ### 1.4. Méthodologie de recherche
 
-À COMPLÉTER
+Pour évaluer et comparer les performances de **Claude** et **ChatGPT** sur un sujet technique évolutif (le moteur de jeu *Godot Engine* en 2026), la démarche s'est articulée autour de quatre étapes :
 
+1. **Formulation de requêtes ciblées :** Deux questions complémentaires ont été soumises aux deux modèles dans des conditions identiques :
+   * Une **question factuelle et chronologique** portant sur des évolutions techniques précises (*les améliorations d'export de Godot des versions 4.5 à 4.8*).
+   * Une **question analytique et comparative** évaluant le positionnement du moteur sur le marché (*les limites actuelles de Godot en 2026 face à Unity et Unreal*).
+2. **Collecte des réponses brutes :** Les réponses générées par chaque modèle ainsi que l'ensemble des liens hypertextes fournis à l'appui de leurs affirmations ont été intégralement relevés.
+3. **Audit systématique des citations :** Chaque URL citée a été vérifiée individuellement afin d'évaluer :
+   * sa validité technique (lien actif, absence d'erreur ou de redirection trompeuse) ;
+   * l'adéquation entre le contenu réel de la source et l'affirmation avancée par le modèle ;
+   * la fiabilité et la fraîcheur éditoriale de la source (documentation officielle, presse spécialisée, littérature académique ou blogs secondaires).
+4. **Grille d'analyse comparative :** Les résultats ont été confrontés selon trois axes : l'**exactitude temporelle et factuelle**, la **clarté structurelle** et la **qualité du sourçage**, aboutissant à un verdict par question.
 ---
 
 ## 2. Limitations de Godot Engine
@@ -98,18 +107,55 @@ Voici la réponse générée par ChatGPT :
 >- **Unreal Engine** : meilleur choix pour les jeux 3D ambitieux et photoréalistes.
 >
 >La principale faiblesse de Godot reste son écosystème moins développé et ses capacités 3D moins avancées.
+>
+>**Source** : [source 1](https://automaton-media.com/en/interviews/godot-engines-key-figures-answer-a-developers-questions-about-everything-from-console-porting-and-user-support-to-ai-and-the-engines-future/?utm_source=chatgpt.com), [source 2](https://trepo.tuni.fi/bitstream/handle/10024/227088/JarvenpaaSampo.pdf;jsessionid=D4625FD63AA9CB7D5CF4B6D35C9A3583?sequence=2#page=29) et [source3](https://dspace.vut.cz/server/api/core/bitstreams/63d461b4-2cd1-495f-86e6-3d164671622e/content?utm_source=chatgpt.com#page=13)
 
 ### 2.3. Réponse de Claude
 
-<!-- À compléter -->
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> Voici les principales limites actuelles de Godot (version 4.7 en 2026) face à Unity et Unreal :
+>
+> - **Consoles** : Godot ne peut pas distribuer légalement de builds console à cause des NDA des plateformes ; il faut passer par un tiers comme W4 Games, alors qu'Unity et Unreal offrent un support officiel. [tech-insider](https://tech-insider.org/?p=8956)
+> - **3D haut de gamme / grands mondes ouverts** : Godot reste en retrait d'Unreal pour le photoréalisme et les gros projets. Unity a démontré, notamment avec DOTS et le Jobs system, des scènes 3D détaillées et performantes que Godot n'a pas encore prouvées. [gamefromscratch](https://gamefromscratch.com/godot-vs-unity-which-to-choose-in-2025/)
+> - **C# limité** : les projets C# de Godot 4 ne peuvent pas être exportés vers le web, et le support Android/iOS est expérimental. [techbloat](https://www.techbloat.com/?p=1934166)
+> - **Écosystème** : communauté plus petite et moins de ressources ; asset store nettement moins riche que celui d'Unity. [pubnub](https://pubnub.com/blog/comparing-popular-game-engines)
+> - **Outils** : moins de fonctionnalités qu'Unity, et le visual scripting a été abandonné dans Godot 4. [gamedesignskills](https://gamedesignskills.com/game-design/video-game-engines/)
+> - **Maturité** : des retours de développeurs mentionnent des limites de rendu, des ralentissements de l'éditeur et des problèmes de scalabilité de GDScript, partiellement atténués par Godot 4. [dev.to](https://dev.to/richardpascoe/godot-4-in-practice-3ilj/comments)
 
 ### 2.4. Analyse et comparaison des réponses
 
-<!-- À compléter -->
+| Critère | Claude | ChatGPT |
+|---|---|---|
+| **Pertinence du fond** | **Bonne.** Identifie les vrais blocages techniques (NDA consoles / W4 Games, export C# Web bloqué, abandon du visual scripting, DOTS/Jobs). | **Très bonne.** Couvre les mêmes points essentiels (Nanite/Lumen, écosystème, consoles, C#, marché de l'emploi). |
+| **Structure et lisibilité** | **Dense.** Liste à puces directe avec des sources intégrées à chaque point. | **Très structurée.** Découpe en points numérotés, ajoute un tableau comparatif et une conclusion par cas d'usage. |
+| **Qualité des sources** | **Médiocre.** Cite des blogs SEO à faible autorité (`techbloat`, `tech-insider`), des articles datés (2023–2024) et même une section commentaires sur Dev.to. | **Inégale mais plus sérieuse.** Cite une interview pertinente d'Automaton West, mais s'appuie aussi sur deux mémoires étudiants (PDF) de 2025. |
+
+**Verdict :** **Léger avantage à ChatGPT.** Sur le fond, les deux modèles identifient les mêmes limites réelles de Godot, mais ChatGPT offre une synthèse beaucoup plus lisible (tableau comparatif et recommandations par profil) et s'appuie sur une interview de référence plus solide que les blogs SEO et commentaires cités par Claude.
 
 ### 2.5. Audit des citations
 
-<!-- À compléter -->
+Afin de vérifier la fiabilité des informations obtenues, nous avons consulté les sources citées par les deux LLM.
+
+> [!INFO]- Sources de ChatGPT (3 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Interview sur Automaton West](https://automaton-media.com/en/interviews/godot-engines-key-figures-answer-a-developers-questions-about-everything-from-console-porting-and-user-support-to-ai-and-the-engines-future/?utm_source=chatgpt.com) | Confirme l'essentiel des limites évoquées (portage console via des partenaires tiers comme W4 Games, maturité 3D et écosystème/marketplace plus restreints que Unity et Unreal). L'article nuance toutefois fortement le point sur la communauté en soulignant qu'elle est très active et rivalise avec celles d'Unity et d'Unreal sur certains indicateurs d'engagement. |
+> | [Mémoire de bachelor — Université de Tampere (p. 29)](https://trepo.tuni.fi/bitstream/handle/10024/227088/JarvenpaaSampo.pdf;jsessionid=D4625FD63AA9CB7D5CF4B6D35C9A3583?sequence=2#page=29) | Thèse académique de mai 2025 comparant Godot, Unity et Unreal. Confirme le positionnement général (Godot très performant en 2D, plus léger, mais moins mature que Unity et Unreal sur la 3D haut de gamme et l'écosystème), mais ne couvre pas l'état de Godot 4.7 en 2026. |
+> | [Mémoire universitaire — Brno University of Technology (p. 13)](https://dspace.vut.cz/server/api/core/bitstreams/63d461b4-2cd1-495f-86e6-3d164671622e/content?utm_source=chatgpt.com#page=13) | Pointeur vers la page 13 d'un mémoire étudiant hébergé sur le dépôt institutionnel DSpace de VUT (Brno), utilisé comme référence généraliste sur la comparaison des moteurs de jeu. |
+
+> [!INFO]- Sources de Claude (6 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Tech-Insider](https://tech-insider.org/?p=8956) | Confirme l'impossibilité pour Godot de distribuer nativement des exports consoles sous licence MIT à cause des NDA propriétaires et le recours à des partenaires commerciaux comme W4 Games. Le lien utilise toutefois un permalien brut (`?p=8956`). |
+> | [GameFromScratch](https://gamefromscratch.com/godot-vs-unity-which-to-choose-in-2025/) | Confirme que Godot est en retrait sur la 3D haut de gamme et moins éprouvé à grande échelle qu'Unity (DOTS/Jobs). L'article date d'août 2025 et non de 2026. |
+> | [TechBloat](https://www.techbloat.com/?p=1934166) | Source secondaire de faible autorité (permalien brut `?p=1934166`) reprise pour résumer les limitations historiques de C# dans Godot 4 (absence d'export Web via .NET et statut expérimental sur mobile). |
+> | [PubNub Blog](https://pubnub.com/blog/comparing-popular-game-engines) | Article comparatif de blog d'août 2024 qui reste très généraliste sur Unity, Unreal et Godot et ne détaille pas précisément l'écart d'écosystème ou de taille de l'asset store avancé par Claude. |
+> | [Game Design Skills](https://gamedesignskills.com/game-design/video-game-engines/) | Guide d'introduction datant de 2023 confirmant l'écart d'outillage face à Unity et la suppression du Visual Scripting natif dans Godot 4. |
+> | [Commentaires Dev.to (Richard Pascoe)](https://dev.to/richardpascoe/godot-4-in-practice-3ilj/comments) | Renvoie directement vers la section commentaires d'un billet de blog personnel sur Dev.to pour justifier des retours sur les ralentissements de l'éditeur et la scalabilité de GDScript — une source anecdotique plutôt qu'une documentation technique. |
 
 ---
 
@@ -137,18 +183,51 @@ Voici la réponse générée par ChatGPT :
 >- **Web** : exportation HTML5 améliorée, permettant de jouer directement dans un navigateur.
 >
 >**En résumé** : Godot facilite davantage la création et la distribution d'un même jeu sur plusieurs plateformes grâce à ses modèles d'exportation et à une meilleure compatibilité matérielle.
+>
+>**Source** : [source](https://godotengine.org/download/archive/4.7-stable/?utm_source=chatgpt.com)
 
 ### 3.3. Réponse de Claude
 
-<!-- À compléter -->
+Voici la réponse générée par Claude :
+
+> [!INFO]- Réponse
+> Améliorations d'export de Godot (versions 4.5 à 4.8) :
+>
+> - **Windows** : Direct3D 12 est le pilote par défaut dans Godot 4.6, mais il reste optionnel dans la maintenance 4.5.2. Dans la 4.5, Metal et D3D12 ont réduit d'environ 20× les temps de chargement d'une démo. La 4.7 ajoute la sortie HDR. [godotengine.org 4.5](https://godotengine.org/releases/4.5/), [4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1), [linuxiac](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/)
+> - **Linux** : la 4.7 apporte le HDR sous Wayland et un premier support tactile Wayland. La 4.5.2 ajoute une vérification d'exécution du support SSE4.2 et corrige une régression de latence d'entrée sous X11. [linuxiac](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/), [4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1)
+> - **macOS** : la 4.7 ajoute le HDR. La 4.5.2 corrige un blocage d'environ 500 ms à la création d'une fenêtre OpenGL transparente sous macOS 26, ainsi qu'un problème de microphone. [linuxiac](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/), [4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1)
+> - **Android** : la 4.7 permet d'exporter et de publier des jeux directement depuis un appareil Android. Des symboles de débogage fournis avec les export templates facilitent l'analyse des crashs sur Google Play. La 4.8 en développement prévoit l'export en AAR et l'accessibilité via AccessKit. [linuxiac](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/), [4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1), [4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/)
+> - **iOS** : la 4.7 ajoute le HDR. La 4.5.2 corrige le chargement des xcframework (GDExtension) et active automatiquement `iphone-ipad-minimum-performance-a12` avec les rendus Forward+/Mobile. AccessKit arrive dans la 4.8, sans champs de texte éditables. [linuxiac](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/), [4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1), [4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/)
+> - **Web** : seul élément trouvé, un débogueur de l'éditeur web via MessagePort dans la 4.8 en développement. Aucune amélioration d'export web notable pour les versions stables n'est ressortie de ma recherche. [4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/)
 
 ### 3.4. Analyse et comparaison des réponses
 
-<!-- À compléter -->
+| Critère | Claude | ChatGPT |
+|---|---|---|
+| **Exactitude temporelle** | **Excellente.** Cible précisément les versions 4.5, 4.5.2, 4.7 et 4.8 (HDR, Direct3D 12, AccessKit, export sur Android, AAR). | **Hors sujet sur la période.** Décrit des fonctionnalités génériques présentes depuis le début de Godot 4.x (export `.exe`, ARM64, signature macOS, HTML5). |
+| **Niveau de détail** | **Technique et précis.** Cite des éléments concrets (`MessagePort`, `xcframework`, `SSE4.2`, latence X11). | **Superficiel.** Énumère des généralités valables pour n'importe quel moteur multiplateforme. |
+| **Qualité des sources** | **Très élevée.** S'appuie directement sur les *release notes* officielles de Godot et des médias spécialisés (Linuxiac).|**Faible.** Ne fournit qu'un seul lien pointant vers la page de téléchargement brut des binaires de Godot 4.7, sans aucune note de version. |
+
+**Verdict :** **Claude l'emporte largement.** Il répond exactement à la fenêtre de versions demandée avec des faits techniques vérifiables et des sources officielles, là où ChatGPT se contente de généralités sur Godot 4.x accompagnées d'un lien de téléchargement sans rapport avec les notes de version.
 
 ### 3.5. Audit des citations
 
-<!-- À compléter -->
+Afin de vérifier la fiabilité des informations obtenues, nous avons consulté les sources citées par les deux LLM.
+
+> [!INFO]- Sources de ChatGPT (1 source)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Archive de téléchargement Godot 4.7](https://godotengine.org/download/archive/4.7-stable/?utm_source=chatgpt.com) | Le lien est valide mais pointe uniquement vers la page de téléchargement des binaires de Godot 4.7, et non vers des notes de version détaillant les six améliorations d'export listées (qui restent par ailleurs très génériques et couvrent l'ensemble de la branche 4.x plutôt que les versions récentes). |
+
+> [!INFO]- Sources de Claude (4 sources)
+>
+> | Source | Résultat de la vérification |
+> |---|---|
+> | [Notes de publication de Godot 4.5](https://godotengine.org/releases/4.5/) | Confirme la réduction d'environ 20× des temps de chargement sur une démo grâce à Metal et Direct3D 12. |
+> | [Godot 4.5.2 RC 1](https://godotengine.org/article/release-candidate-godot-4-5-2-rc-1) | Confirme les correctifs de maintenance (vérification SSE4.2 et latence X11 sous Linux, blocage de 500 ms et micro sous macOS 26, xcframework et `iphone-ipad-minimum-performance-a12` sur iOS, symboles de débogage Android). Cependant, l'article porte sur une *release candidate* du 23 janvier 2026, alors que la version stable 4.5.2 est sortie par la suite. |
+> | [Linuxiac (Godot 4.7)](https://linuxiac.com/godot-4-7-open-source-game-engine-released-with-linux-wayland-hdr-support/) | Confirme la sortie de Godot 4.7 et l'ajout du support HDR (Windows, Linux Wayland, macOS, iOS), du support tactile Wayland et de l'export/publication directement depuis un appareil Android. |
+> | [Godot 4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/) | Confirme l'export Android en AAR, le support d'AccessKit sur Android et iOS (sans champs éditables sur iOS) ainsi que le débogueur de l'éditeur web via MessagePort. Cependant, l'article date du 29 septembre 2026 (version de développement), alors que Godot 4.8 est sorti en version stable le 10 décembre 2026. |
 
 ---
 
@@ -421,6 +500,11 @@ Nous allons nous concentrer sur le développement en 2D pour la partie pratique 
 ---
 
 ## 9. Sources retenues pour les notes de cours
+
+* **[Documentation officielle de Godot Engine](https://docs.godotengine.org/en/stable/)** — Référence technique principale sur les fonctionnalités du moteur, ses outils, ses langages et ses options d'exportation.
+* **[Mémoire de bachelor — Université de Tampere (p. 29)](https://trepo.tuni.fi/bitstream/handle/10024/227088/JarvenpaaSampo.pdf?sequence=2#page=29)** — Travail universitaire comparant Godot, Unity et Unreal Engine sur le plan technique et fonctionnel.
+* **[Mémoire universitaire — Brno University of Technology (p. 13)](https://dspace.vut.cz/server/api/core/bitstreams/63d461b4-2cd1-495f-86e6-3d164671622e/content?utm_source=chatgpt.com#page=13)** — Travail académique complémentaire analysant les avantages et les limitations de Godot face aux autres moteurs de jeu.
+* **[Interview sur Automaton Media](https://automaton-media.com/en/interviews/godot-engines-key-figures-answer-a-developers-questions-about-everything-from-console-porting-and-user-support-to-ai-and-the-engines-future/?utm_source=chatgpt.com)** — Article spécialisé apportant un éclairage terrain sur le portage console, le support communautaire et l'évolution du moteur.
 
 Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources documentaires et pédagogiques, chacune apportant une contribution spécifique aux informations présentées. La documentation officielle de Godot Engine constitue notre principale source de référence, puisqu'elle fournit des explications détaillées sur les fonctionnalités du moteur, ses outils, ses langages de programmation et ses différentes options d'exportation. Nous avons également consulté des travaux de recherche universitaires de niveau baccalauréat afin d'approfondir certains aspects techniques et de mieux comprendre les avantages et les limitations de Godot par rapport aux autres moteurs de jeu, notamment Unity et Unreal Engine. Enfin, un article spécialisé a été retenu pour apporter un point de vue complémentaire sur l'utilisation et l'évolution du moteur. L'ensemble de ces sources a été choisi pour leur pertinence, leur fiabilité et leur complémentarité, afin de produire des notes de cours claires, précises et adaptées au niveau attendu.
 
