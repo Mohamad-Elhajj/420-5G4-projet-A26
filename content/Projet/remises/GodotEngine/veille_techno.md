@@ -368,7 +368,28 @@ Les réponses obtenues à l'aide du LLM sont suffisamment développées pour don
 
 Cependant, pour obtenir des informations plus précises, détaillées et fiables, il serait préférable d'effectuer des recherches supplémentaires sur Google, en privilégiant notamment la documentation officielle de Godot Engine.
 
-<!-- Compléter avec la comparaison méthodologique globale. -->
+### 6.1. Comparaison entre les deux LLM
+
+En comparant les réponses de ChatGPT et de Claude, nous remarquons que les deux LLM ne présentent pas nécessairement les mêmes informations et ne se basent pas toujours sur les mêmes sources et le même *nombre* de sources, même lorsqu'on leur pose exactement la même question.
+
+En fait, dans les réponses aux prompts 3 et 4 par exemple, ChatGPT présente des informations plus récentes et répond plus directement à la question, tandis que Claude présente une plus grande variété d'informations et de sources.
+
+Il serait donc préférable d'utiliser les points forts des deux LLM et de les combiner avec d'autres méthodes de recherche.
+
+### 6.2. Comparaison avec une recherche manuelle
+
+| Méthode | Avantages | Inconvénients |
+|---|---|---|
+| Recherche avec un LLM | Rapide, permet d'obtenir une synthèse et de découvrir plusieurs sources. | Risque d'obtenir des informations désuètes, incorrectes ou mal interprétées. |
+| Recherche avec un moteur de recherche | Permet de consulter et de comparer directement plusieurs sources. | Demande plus de temps pour trouver et analyser les informations pertinentes. |
+| Consultation de la documentation officielle | Informations détaillées provenant directement des développeurs de la technologie. | Demande davantage de lecture et nécessite parfois certaines connaissances techniques. |
+| YouTube et réseaux sociaux | Permettent de découvrir des exemples concrets, des tutoriels et de suivre les nouveautés ainsi que les discussions de la communauté. | La fiabilité des informations varie selon les auteurs et certains contenus peuvent être désuets. |
+
+### 6.3. Notre approche
+
+Selon nous, la meilleure approche serait de combiner ces différentes méthodes de recherche. Les LLM permettent de découvrir rapidement un sujet et d'orienter ses recherches, alors que la recherche manuelle permet de vérifier les informations obtenues et d'approfondir ses connaissances. 
+
+Les LLM sont un bon point de départ, mais ils ne devraient pas remplacer une recherche documentaire.
 
 ---
 
