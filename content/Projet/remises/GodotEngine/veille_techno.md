@@ -393,9 +393,13 @@ Les LLM sont un bon point de départ, mais ils ne devraient pas remplacer une re
 
 ---
 
-## 7. Source Pivot
+## 7. Source pivot
 
-<!-- À compléter -->
+Nous avons choisi la [documentation officielle de Godot](https://docs.godotengine.org/en/stable/) comme source pivot pour notre projet.
+
+En fait, elle présente le fonctionnement du moteur, son architecture, ses fonctionnalités et les langages de programmation supportés. Elle nous permet d'approfondir les informations obtenues auprès des LLM en nous basant sur une source officielle et fiable. Il s'agit, selon nous, de la meilleure source sur laquelle se baser, surtout en raison de sa fiabilité et de la variété des informations qu'elle contient concernant Godot.
+
+Pour suivre les nouveautés du moteur, nous pouvons aussi consulter les [communiqués officiels de Godot](https://godotengine.org/blog/release/).
 
 ---
 
