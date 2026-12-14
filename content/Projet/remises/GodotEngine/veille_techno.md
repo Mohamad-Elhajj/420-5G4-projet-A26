@@ -405,7 +405,18 @@ Pour suivre les nouveautés du moteur, nous pouvons aussi consulter les [communi
 
 ## 8. Plan de recherche
 
-<!-- À compléter : étendue, profondeur et délimitation du sujet -->
+Pour notre projet, nous allons aborder les sujets suivants :
+
+- L'architecture de Godot : les nœuds, les scènes, l'arbre de scènes et les signaux.
+- Les langages de programmation, principalement GDScript.
+- L'interface de développement et la gestion des ressources.
+- Le développement de jeux en 2D et en 3D, notamment la physique, les collisions et les animations.
+- L'exportation et le déploiement multiplateforme.
+- Les avantages et les limitations de Godot par rapport aux moteurs concurrents.
+
+Notre objectif est de présenter les concepts fondamentaux du moteur à des personnes qui ont déjà des bases en programmation, mais peu ou pas de connaissances en développement de jeux vidéo. En fait, nous pensons que Godot offre un grand potentiel pour quelqu'un qui souhaite s'initier au développement de jeux vidéo.
+
+Nous allons nous concentrer sur le développement en 2D pour la partie pratique du projet, sans trop approfondir les concepts avancés de la programmation ou du développement en 3D.
 
 ---
 
