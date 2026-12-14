@@ -9,6 +9,10 @@ weight = 3
 * Ouvrir le gestionnaire de projet Godot, cliquer sur **Import** une fois la coche verte affichée, puis sur **Edit** pour ouvrir l'éditeur.
 * Repérer l'arbre de scène (*Scene dock*) en haut à gauche et l'inspecteur sur la droite.
 
+![Alt text](godotA1.png)
+
+![Alt text](godotA2.png)
+
 ---
 
 ### 2. Créer le personnage et les collisions
