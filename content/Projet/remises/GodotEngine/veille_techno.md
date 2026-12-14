@@ -5,7 +5,52 @@ weight = 1
 
 ## 1. Introduction et méthodologie
 
-<!-- À compléter : objectifs, modèles, version et modes utilisés. -->
+### 1.1. Objectifs de la veille
+
+Pour ce projet, nous avons choisi d'étudier Godot Engine, un moteur de jeu libre et open source permettant de développer des jeux vidéo en 2D et en 3D.
+
+L'objectif de cette veille technologique est de mieux comprendre les avantages et les limitations du moteur, son évolution, ainsi que sa place dans l'industrie du jeu vidéo. Nous visons à apprendre à l'utiliser, donc cette veille technologique sert aussi d'introduction au monde du développement de jeux vidéo.
+
+Nous souhaitons également faire une introduction à GDScript, le principal langage de programmation utilisé par Godot, sans trop entrer dans les détails. Les explications supposeront que vous avez déjà des bases en programmation, notamment en C#, un langage qui est d'ailleurs aussi supporté par Godot. L'objectif est de comprendre les bases de GDScript tout en se concentrant principalement sur le fonctionnement du moteur de jeu.
+
+### 1.2. Outils et modèles utilisés
+
+Pour commencer notre veille technologique, nous avons posé quatre questions à deux LLM différents, ChatGPT et Claude. Le but d'utiliser deux LLM est de pouvoir comparer leurs réponses, de repérer les différences entre les informations obtenues et d'évaluer leur fiabilité tout en diversifiant nos sources d'information.
+
+**Pour les prompts 1 et 2 :**
+ 
+> | Critère | ChatGPT | Claude |
+> |---|---|---|
+> | Entreprise | OpenAI | Anthropic |
+> | Modèle et version | À compléter | À compléter |
+> | Mode réflexion | À compléter | À compléter |
+> | Recherche Web | À compléter | À compléter |
+> | Date de consultation | À compléter | À compléter |
+
+**Pour les Prompts 3 et 4 :**
+ 
+> | Critère | ChatGPT | Claude |
+> |---|---|---|
+> | Entreprise | OpenAI | Anthropic |
+> | Modèle et version | GPT-6.2 | Sonnet 5.5 |
+> | Mode de réflexion | High | Extra |
+> | Recherche Web | Activée | Activée |
+> | Date de consultation | 11 décembre 2026 | 13 décembre 2026 |
+
+### 1.3. Choix des prompts
+
+Nous avons choisi quatre questions afin d'aborder différents aspects de Godot Engine. L'objectif est d'avoir une meilleure vue d'ensemble de la technologie et de sa place actuelle dans le monde du développement de jeux vidéo.
+
+| Prompt | Sujet | Objectif |
+|---|---|---|
+| 1 | Limitations de Godot | Comprendre les faiblesses de Godot par rapport aux moteurs concurrents comme Unity et Unreal Engine. |
+| 2 | Exportation multiplateforme | Comprendre les améliorations apportées à l'exportation des jeux vers différentes plateformes. |
+| 3 | Fonctionnalités récentes | Découvrir les nouvelles fonctionnalités de Godot, évaluer leur pertinence et comprendre leur impact sur les méthodes de développement de jeux vidéo. |
+| 4 | Adoption dans l'industrie | Comprendre l'évolution de la popularité de Godot dans l'industrie du jeu vidéo et déterminer s'il existe des statistiques fiables sur son utilisation. |
+
+### 1.4. Méthodologie de recherche
+
+À COMPLÉTER
 
 ---
 
@@ -23,15 +68,15 @@ Voici le premier prompt envoyé au modèle :
 Voici la réponse générée par ChatGPT :
 
 > [!INFO]-Réponse
->En 2026, Godot Engine est très performant pour les jeux 2D et les petits projets 3D, mais présente encore certaines limitations par rapport à Unity et >Unreal Engine.
+>En 2026, Godot Engine est très performant pour les jeux 2D et les petits projets 3D, mais présente encore certaines limitations par rapport à Unity et Unreal Engine.
 >
 >**Principales limitations de Godot**
 >
->1. **Graphismes 3D moins avancés** : moins performant pour les environnements photoréalistes, l'éclairage avancé et les mondes ouverts. Unreal possède >notamment Nanite et Lumen.
+>1. **Graphismes 3D moins avancés** : moins performant pour les environnements photoréalistes, l'éclairage avancé et les mondes ouverts. Unreal possède notamment Nanite et Lumen.
 >2. **Écosystème plus petit** : moins de plugins, d'extensions, de modèles 3D et de ressources disponibles que sur Unity et Unreal.
 >3. **Support des consoles limité** : publier sur PlayStation, Xbox et Nintendo Switch nécessite généralement des solutions ou des partenaires externes.
->4. **Outils professionnels moins développés** : certaines fonctionnalités avancées d'animation, de physique, de collaboration et de production sont moins >matures.
->5. **Support C# moins complet** : GDScript est le langage privilégié. Le support C# présente encore certaines limitations, notamment pour les plateformes >mobiles et Web.
+>4. **Outils professionnels moins développés** : certaines fonctionnalités avancées d'animation, de physique, de collaboration et de production sont moins matures.
+>5. **Support C# moins complet** : GDScript est le langage privilégié. Le support C# présente encore certaines limitations, notamment pour les plateformes mobiles et Web.
 >6. **Communauté et marché de l'emploi plus petits** : moins de développeurs spécialisés et moins de ressources professionnelles que pour Unity et Unreal.
 >
 >**Comparaison rapide**
@@ -91,7 +136,7 @@ Voici la réponse générée par ChatGPT :
 >- **iOS** : améliorations de l'intégration avec Xcode et de la génération des applications pour publication.
 >- **Web** : exportation HTML5 améliorée, permettant de jouer directement dans un navigateur.
 >
->**En résumé** : Godot facilite davantage la création et la distribution d'un même jeu sur plusieurs plateformes grâce à ses modèles d'exportation et à une >meilleure compatibilité matérielle.
+>**En résumé** : Godot facilite davantage la création et la distribution d'un même jeu sur plusieurs plateformes grâce à ses modèles d'exportation et à une meilleure compatibilité matérielle.
 
 ### 3.3. Réponse de Claude
 
