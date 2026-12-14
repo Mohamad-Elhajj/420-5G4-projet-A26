@@ -450,6 +450,10 @@ Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources do
 
 ## 11. Synthèse
 
-Cette veille technologique nous a permis de mieux comprendre les aspects techniques, comparatifs et pédagogiques liés à Godot Engine. Les ressources consultées (réponses du LLM, documentation officielle, travaux universitaires, article spécialisé et chaîne YouTube) nous ont offert un ensemble cohérent d'explications, allant des limitations du moteur par rapport à Unity et Unreal Engine jusqu'aux améliorations récentes de l'exportation multiplateforme. La chaîne YouTube retenue montre que Godot est accessible aux débutants et facile à apprendre grâce à des tutoriels concrets et à des projets guidés.
+Cette veille technologique nous a permis de mieux comprendre Godot Engine, ses avantages, ses limitations, son évolution ainsi que sa place dans l'industrie du jeu vidéo.
 
-Même si les réponses du LLM donnent une bonne vue d'ensemble, elles doivent être validées par des sources fiables comme la documentation officielle. Notre veille fournit ainsi une base solide pour rédiger des notes de cours, concevoir un atelier clair et préparer une démonstration cohérente en classe.
+En comparant les réponses de ChatGPT et de Claude, nous avons également constaté que les LLM sont de très bons outils pour commencer une recherche, mais qu'il ne faut pas se limiter aux informations qu'ils nous donnent. Il est important de consulter les sources directement et de vérifier si les informations sont toujours d'actualité.
+
+Nous avons aussi découvert plusieurs ressources qui pourront nous accompagner dans notre apprentissage de Godot, que ce soit la documentation officielle ou les différentes communautés en ligne.
+
+Cette veille nous a donc permis d'établir une bonne base pour la rédaction de nos notes de cours, la préparation de notre atelier et notre introduction au développement de jeux vidéo.
