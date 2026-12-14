@@ -35,7 +35,7 @@ Pour commencer notre veille technologique, nous avons posé quatre questions à 
 > | Modèle et version | GPT-6.2 | Sonnet 5.5 |
 > | Mode de réflexion | High | Extra |
 > | Recherche Web | Activée | Activée |
-> | Date de consultation | 11 décembre 2026 | 13 décembre 2026 |
+> | Date de consultation | 12 décembre 2026 | 13 décembre 2026 |
 
 ### 1.3. Choix des prompts
 
@@ -210,7 +210,7 @@ Après avoir analysé les deux réponses, nous constatons directement des diffé
 
 Bien que les deux LLM nous présentent des réponses intéressantes qui nous permettent de découvrir plusieurs fonctionnalités récentes de Godot, on peut constater que ChatGPT se concentre principalement sur les nouveautés de Godot 4.8, tandis que Claude présente également celles de la version 4.7.
 
-La différence la plus importante concerne la dernière version stable du moteur. En effet, ChatGPT affirme que Godot 4.8 est sorti le 10 décembre 2026, alors que Claude, malgré le fait qu'il ait été interrogé deux jours plus tard (le 13 décembre 2026), présente encore cette version comme étant en bêta. En consultant les [archives officielles de Godot](https://godotengine.org/download/archive/), nous pouvons confirmer que ChatGPT avait raison sur ce point et que les informations de Claude n'étaient pas tout à fait à jour. Dans les communiqués officiels, la version 4.8 est bien indiquée comme étant stable. Il faut toutefois noter que Claude reconnaît ne pas avoir confirmé la sortie de cette version et nous invite à vérifier ses informations sur le site officiel de Godot, ce qui est un point positif.
+La différence la plus importante concerne la dernière version stable du moteur. En effet, ChatGPT affirme que Godot 4.8 est sorti le 10 décembre 2026, alors que Claude, malgré le fait qu'il ait été interrogé un jours plus tard (le 13 décembre 2026), présente encore cette version comme étant en bêta. En consultant les [archives officielles de Godot](https://godotengine.org/download/archive/), nous pouvons confirmer que ChatGPT avait raison sur ce point et que les informations de Claude n'étaient pas tout à fait à jour. Dans les communiqués officiels, la version 4.8 est bien indiquée comme étant stable. Il faut toutefois noter que Claude reconnaît ne pas avoir confirmé la sortie de cette version et nous invite à vérifier ses informations sur le site officiel de Godot, ce qui est un point positif.
 
 ChatGPT répond également plus directement à notre question en expliquant l'impact des nouvelles fonctionnalités sur les méthodes de développement. Claude, de son côté, présente davantage de fonctionnalités différentes, mais explique moins leur impact.
 
@@ -246,7 +246,6 @@ Cet audit montre qu'une source peut être fiable sans nécessairement être à j
 ---
 
 ## 5. Adoption de Godot dans l'industrie
-
 
 ### 5.1. Prompt
 
@@ -303,13 +302,63 @@ Voici la réponse générée par Claude :
 > - Le rapport de croissance de la fondation Godot lui-même reconnaît que sa mesure est approximative : environ 3 millions d'installations cumulées sur Steam et Google Play en février 2026, doublons de téléchargement compris. ([Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/))
 > - Aucune source ne couvre tout le secteur, y compris les studios qui ne publient pas sur Steam. Les gros studios AA et AAA restent peu mesurés.
 
+
 ### 5.4. Analyse et comparaison des réponses
 
-<!-- À compléter -->
+Les deux LLM arrivent à la même conclusion concernant l'adoption de Godot dans l'industrie du jeu vidéo. Selon leurs réponses, Godot gagne en popularité, principalement auprès des développeurs indépendants, mais il reste moins utilisé que Unity et Unreal Engine, surtout chez les studios déjà établis.
 
-### 5.5 Audit des citations
+Cependant, on remarque des différences dans les statistiques que les deux LLM nous présentent, notamment concernant le nombre de jeux publiés sur Steam.
 
-<!-- À compléter -->
+En consultant directement [SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot) le 13 décembre 2026, le jour même où nous avons posé le prompt à Claude et un jour après l'avoir posé à ChatGPT, nous obtenons les résultats suivants :
+
+| Année | ChatGPT | Claude | SteamDB |
+|---|---:|---:|---:|
+| 2022 | 324 | - | 324 |
+| 2023 | 378 | 375 | 378 |
+| 2024 | 832 | 819 | 833 |
+| 2025 | 1388 | 1229 ou 1380 | 1388 |
+| 2026 | 1920 | Plus de 900 à la mi-année | 1921 |
+
+On constate donc que les chiffres présentés par ChatGPT sont plus proches des données actuelles de SteamDB que ceux présentés par Claude. Ces différences pourraient s'expliquer par les dates de collecte des données ou par d'autres raisons liées aux algorithmes utilisés par les LLM.
+
+Encore une fois, Claude présente cependant une plus grande variété de statistiques en abordant les game jams et en donnant un exemple concret de jeu développé avec Godot, Slay the Spire 2.
+
+Les deux LLM répondent bien à notre question. Il faut cependant faire attention à ne pas confondre le nombre de jeux publiés, le nombre de téléchargements du moteur et le nombre réel de développeurs qui l'utilisent. Nous verrons dans l'audit ci-dessous certaines limites liées à l'utilisation des LLM, puisqu'elles peuvent avoir un impact important sur les travaux qu'ils nous aident à réaliser.
+
+L'article [Godot usage and engine growth](https://godotengine.org/article/godot-growth-stats-2026/), publié sur le site officiel de Godot, aide à mieux comprendre le sujet, la manière dont ces statistiques sont obtenues ainsi que leurs limites.
+
+### 5.5. Audit des citations
+
+Afin de vérifier la fiabilité des statistiques présentées par les deux LLM, nous avons consulté les sources citées dans leurs réponses.
+
+#### Sources de ChatGPT
+
+| Source | Résultat de la vérification |
+|---|---|
+| [Game Developer](https://www.gamedeveloper.com/programming/godot-adoption-is-rising-what-are-devs-enjoying-about-the-engine-) | Confirme la croissance de Godot depuis la controverse concernant la tarification de Unity en 2023, ainsi que l'intérêt des développeurs pour la légèreté du moteur. |
+| [GDC - Novembre 2026](https://gdconf.com/state-of-the-game-industry-november-2026/) | Confirme les statistiques de 11 % contre 7 % précédemment. Ces chiffres concernent les répondants travaillant dans des studios indépendants utilisant Godot et non l'ensemble de l'industrie. |
+| [SteamDB](https://steamdb.info/stats/releases/?tech=Engine.Godot) | Confirme la croissance du nombre de jeux développés avec Godot et publiés sur Steam. On remarque de légères différences avec les chiffres présentés par ChatGPT. |
+| [Godot Engine](https://godotengine.org/article/godot-growth-stats-2026/) | Confirme les quelque deux millions de téléchargements par version ainsi que l'absence de télémétrie intégrée au moteur. Il ne s'agit toutefois pas de deux millions d'utilisateurs uniques. |
+
+#### Sources de Claude
+
+| Source | Résultat de la vérification |
+|---|---|
+| [Inkl](https://www.inkl.com/news/steam-stats-for-slay-the-spire-2-s-engine-godot-show-strong-signs-of-exponential-growth) | Confirme les statistiques de 375 jeux en 2023, 819 en 2024 et 1229 en 2025. Il s'agit toutefois de données antérieures à celles actuellement disponibles sur SteamDB. |
+| [Perforce](https://www.perforce.com/p/resources/p4/state-of-real-time-workflows) | Confirme les 1380 jeux publiés en 2025, le dépassement des 900 jeux à la mi-2026, les 25 % de participants à la Global Game Jam 2026 ainsi que l'utilisation de Godot pour Slay the Spire 2. |
+| [Pocket Gamer](https://www.pocketgamer.biz/w4-games-hopes-to-capitalise-on-godot-growth-with-18m-investment/) | Confirme les statistiques concernant la GMTK Game Jam 2026. L'article mentionne également les trois millions d'installations sur Steam et Google Play, mais ne précise pas ce qu'il entend par « doublons ». |
+| [GDC - Rapport 2026](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/) | Confirme les statistiques présentées par Claude concernant Unreal Engine, Unity et Godot. Cependant, ChatGPT utilise un rapport plus récent, publié en novembre 2026. |
+
+#### Conclusion de l'audit
+
+Les deux LLM présentent des informations généralement fidèles aux sources citées, mais encore une fois, ChatGPT s'appuie sur des statistiques plus récentes, tandis que Claude présente une plus grande variété de données.
+
+Nous remarquons cependant un manque de précision concernant les trois millions d'installations mentionnées par Claude. En effet, l'article de Pocket Gamer indique que les doublons sont compris dans ces statistiques, ce qui confirme ce que Claude a dit, mais pose un autre problème : l'article ne précise pas ce qu'il entend par « doublons ».
+
+En consultant la publication officielle de Godot, nous retrouvons plus de précisions sur les différentes méthodes de comptage. Par exemple, Steam comptabilise les installations par utilisateurs uniques, de même que Google Play, tandis que sur GitHub, c'est le nombre total de téléchargements, doublons compris, qui est comptabilisé. Il ne s'agit donc pas vraiment d'une information incorrecte, mais plutôt d'une information qui peut être mal interprétée ou mal comprise.
+
+> [!INFO]
+> La leçon qu'on retient de cet audit et de tous les autres audits est que les LLM sont des outils qui facilitent nos recherches, mais qu'ils peuvent se tromper. Il est donc très important de toujours valider et vérifier les sources, d'approfondir nos recherches et de ne pas se limiter à ce que nous disent les LLM.
 
 ---
 
