@@ -428,10 +428,25 @@ Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources do
 
 ## 10. Sources réseaux sociaux / YouTube
 
-> [!INFO]-Une Chaîne sur godot
+> [!INFO]-Une Chaîne sur Godot
 > https://www.youtube.com/channel/UCxboW7x0jZqFdvMdCFKTMsQ
 >
 > Dans cette chaîne, on apprend comment fonctionne Godot de façon claire et concrète. Au lieu de juste expliquer la théorie, les vidéos montrent directement l'éditeur et construisent un vrai projet étape par étape, ce qui aide à comprendre comment on crée un jeu. Ce que j'ai trouvé intéressant, c'est que la chaîne ne s'adresse pas seulement aux experts : elle est recommandée aux débutants, et il y a même un tutoriel interactif gratuit pour apprendre le GDScript, le langage de Godot. Les explications sont simples, même si le sujet peut sembler compliqué. On voit du code, des manipulations réelles et des projets complets, donc la théorie devient plus vivante. En gros, cette chaîne nous a surtout aidées à voir comment Godot s'utilise en vrai, et elle complète bien les cours plus théoriques
+
+> [!INFO]- Reddit et Discord de Godot
+> [Reddit de Godot](https://www.reddit.com/r/godot/)
+> [Serveur Discord de Godot](https://discord.com/servers/godot-engine-1235157165589794909)
+>
+> Sur Reddit et sur le serveur Discord de Godot, nous pouvons nous rapprocher un peu plus de la réalité du développement avec Godot. Nous y retrouvons des exemples de projets réalisés par des membres de la communauté, leurs avis positifs et négatifs, des solutions aux problèmes rencontrés, des informations sur les mises à jour ainsi que des échanges constructifs sur les méthodes de développement utilisées avec Godot.
+>
+> Ces deux plateformes sont également de très bons endroits pour obtenir de l'aide. Si d'autres personnes ont déjà rencontré les mêmes problèmes que nous et demandé de l'aide, nous pouvons parfois trouver rapidement des réponses à nos questions.
+
+> [!INFO]- Godot Wild Jam
+> [https://godotwildjam.com/](https://godotwildjam.com/)
+>
+> Godot Wild Jam est un événement communautaire organisé en ligne chaque mois. Les participants ont neuf jours pour développer un jeu avec Godot, seuls ou en équipe, en respectant un thème imposé. Une fois leur jeu terminé, ils le publient sur la plateforme [itch.io](https://itch.io/profile/godot-wild-jam), où les autres participants peuvent le tester, l'évaluer et donner leur avis.
+>
+> Ce que nous trouvons intéressant avec ce genre d'événement, c'est qu'il nous permet de découvrir ce que d'autres développeurs sont capables de réaliser avec Godot en si peu de temps. Nous pouvons tester leurs jeux, découvrir différentes mécaniques de jeu et nous inspirer de leurs idées pour nos propres projets. Ça pourrait aussi être intéressant de participer nous-mêmes à ce genre d'événement une fois que nous aurons acquis les bases du développement avec Godot.
 
 ## 11. Synthèse
 
