@@ -206,11 +206,42 @@ Voici la réponse générée par Claude :
 
 ### 4.4. Analyse et comparaison des réponses
 
-<!-- À compléter -->
+Après avoir analysé les deux réponses, nous constatons directement des différences dans les informations et les sources présentées par les deux LLM.
 
-### 4.5 Audit des citations
+Bien que les deux LLM nous présentent des réponses intéressantes qui nous permettent de découvrir plusieurs fonctionnalités récentes de Godot, on peut constater que ChatGPT se concentre principalement sur les nouveautés de Godot 4.8, tandis que Claude présente également celles de la version 4.7.
 
-<!-- À compléter -->
+La différence la plus importante concerne la dernière version stable du moteur. En effet, ChatGPT affirme que Godot 4.8 est sorti le 10 décembre 2026, alors que Claude, malgré le fait qu'il ait été interrogé deux jours plus tard (le 13 décembre 2026), présente encore cette version comme étant en bêta. En consultant les [archives officielles de Godot](https://godotengine.org/download/archive/), nous pouvons confirmer que ChatGPT avait raison sur ce point et que les informations de Claude n'étaient pas tout à fait à jour. Dans les communiqués officiels, la version 4.8 est bien indiquée comme étant stable. Il faut toutefois noter que Claude reconnaît ne pas avoir confirmé la sortie de cette version et nous invite à vérifier ses informations sur le site officiel de Godot, ce qui est un point positif.
+
+ChatGPT répond également plus directement à notre question en expliquant l'impact des nouvelles fonctionnalités sur les méthodes de développement. Claude, de son côté, présente davantage de fonctionnalités différentes, mais explique moins leur impact.
+
+Les deux réponses donnent une bonne vue d'ensemble, surtout si l'on considère que nous avons demandé des réponses courtes. Cependant, on remarque qu'elles ne suffisent pas pour approfondir le sujet. Les [notes de publication de Godot 4.8](https://godotengine.org/releases/4.8/) permettent d'obtenir des informations plus détaillées et proviennent directement du site officiel des développeurs du moteur, ce qui en fait une source primaire et fiable.
+
+### 4.5. Audit des citations
+
+Afin de vérifier la fiabilité des informations obtenues, nous avons consulté les sources citées par les deux LLM.
+
+#### Sources de ChatGPT
+
+| Source | Résultat de la vérification |
+|---|---|
+| [Blog officiel de Godot](https://godotengine.org/blog/release/) | Confirme la sortie de Godot 4.8 le 10 décembre 2026. |
+| [Notes de publication de Godot 4.8](https://godotengine.org/releases/4.8/) | Confirment les six fonctionnalités présentées par ChatGPT, y compris le caractère expérimental du renommage des symboles. |
+
+#### Sources de Claude
+
+| Source | Résultat de la vérification |
+|---|---|
+| [AlternativeTo](https://alternativeto.net/news/2026/6/godot-4-7-adds-arealight3d-asset-store-overhaul-gabe-support-and-hdr-output/) | Confirme les nouveautés présentées concernant Godot 4.7. |
+| [Phoronix](https://www.phoronix.com/news/Godot-4.7-Released) | Confirme les informations concernant le support du HDR. |
+| [Godot 4.8 dev 4](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-4/#export-automate-android--java-sdk-setup) | Confirme l'existence de Trail3D, mais le lien redirige vers une autre section de l'article. |
+| [Godot 4.8 dev 7](https://godotengine.org/article/dev-snapshot-godot-4-8-dev-7/) | Confirme le renommage des symboles et l'intégration d'AccessKit sur iOS et Android. Cependant, l'article date du 29 septembre 2026, avant la sortie officielle de Godot 4.8. |
+| [Microsoft](https://developer.microsoft.com/en-us/games/articles/2026/07/xbox-godot-sample-v0-2-0/) | Confirme l'intégration de GDK, PlayFab et le support de C#. Cependant, l'article concerne le développement pour Xbox sur PC et non directement pour les consoles Xbox. |
+
+#### Conclusion de l'audit
+
+Les informations fournies par ChatGPT correspondent en général aux sources citées. Claude présente également des informations majoritairement correctes et s'appuie sur un plus grand nombre de sources. Cependant, on remarque que certaines de ses sources ne sont plus suffisamment récentes et que son affirmation concernant Xbox manque de précision.
+
+Cet audit montre qu'une source peut être fiable sans nécessairement être à jour. Il est donc important de vérifier non seulement le contenu des sources, mais aussi leur date de publication, afin de s'assurer que les informations sont toujours d'actualité et qu'elles ne sont pas devenues désuètes à la suite de nouvelles mises à jour.
 
 ---
 
