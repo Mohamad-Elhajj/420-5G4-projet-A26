@@ -53,6 +53,13 @@ Dans le dock **FileSystem** (en bas à gauche de l'éditeur), assurez-vous que l
 5. Ajoutez un nœud enfant `ProgressBar` nommé `HealthBar`(ctrl+a sur `Player`), activez **Access as Unique Name** (`%HealthBar`), et placez-le au-dessus de la tête du personnage.
 6. Enregistrez la scène sous `res://player.tscn`.
 
+#### Configuration physique du joueur
+
+Dans l'inspecteur, configurez les propriétés suivantes :
+
+- `Player` : Motion Mode sur Floating, Collision Layer sur 1 et Collision Mask sur 1.
+- `HurtBox` : aucune Collision Layer et Collision Mask sur 2.
+
 ### Code complet de `player.gd`
 
 Attachez un nouveau script nommé `player.gd` au nœud racine `Player` :
@@ -112,6 +119,14 @@ func _physics_process(delta):
 2. Glissez la scène `characters/slime/slime.tscn` en enfant de `Mob`, puis activez **Access as Unique Name** (`%Slime`).
 3. Ajoutez un enfant `CollisionShape2D` avec une forme `CircleShape2D` couvrant le corps du slime.
 4. Enregistrez la scène sous `res://mob.tscn`.
+
+#### Configuration physique de l'ennemi
+
+Sélectionnez le noeud `Mob` et configurez les propriétés suivantes dans l'inspecteur :
+
+- Motion Mode : Floating.
+- Collision Layer : 2.
+- Collision Mask : 1 et 2.
 
 ### Code complet de `mob.gd`
 
@@ -175,6 +190,16 @@ func take_damage():
 4. Enregistrez la scène sous `res://bullet_2d.tscn`.
 5. Attachez un script `bullet_2d.gd` à la racine(Comme ce que t'as fait pour le player), puis dans l'onglet **Node > Signals** de `Bullet2D`, connectez le signal `body_entered(body: Node2D)` à ce script.
 
+#### Configuration du projectile
+
+Sélectionnez le noeud `Bullet2D` et configurez les propriétés suivantes :
+
+- Collision Layer : aucune.
+- Collision Mask : 1 et 2.
+- Ordering > Top Level : activé.
+
+La propriété Top Level permet au projectile de se déplacer indépendamment de l'arme après avoir été tiré.
+
 ### Code complet de `bullet_2d.gd`
 
 ```GDScript
@@ -224,6 +249,15 @@ func _on_body_entered(body):
 6. Enregistrez la scène sous `res://gun.tscn`, attachez-lui le script `gun.gd`, puis connectez le signal `timeout()` du `Timer` au script `gun.gd`.
 7. Enfin, ouvrez `player.tscn` et instanciez `gun.tscn` comme enfant de `Player`.
 
+#### Configuration de la zone de détection
+
+Sélectionnez le noeud `Gun` et configurez les propriétés suivantes :
+
+- Collision Layer : aucune.
+- Collision Mask : 2.
+
+L'arme détectera ainsi les ennemis sans détecter les éléments du décor.
+
 ### Code complet de `gun.gd`
 
 ```GDScript
@@ -267,6 +301,8 @@ func _on_timer_timeout() -> void:
 2. Ajoutez le `Sprite2D` (`trees/pine_tree.png`) ainsi que l'ombre (`characters/ground_shadow.png`) si souhaité, et un `CollisionShape2D` (`CircleShape2D`) placé à la base du tronc.
 3. Enregistrez sous `res://pine_tree.tscn`.
 
+Dans l'inspecteur du noeud `PineTree`, configurez la Collision Layer et le Collision Mask sur 1.
+
 ### Construction de `game.tscn`
 ![Alt text](go8.png)
 1. Créez une nouvelle scène avec un nœud racine `Node2D` nommé `Game` (enregistrez-la sous `res://game.tscn`)(Comme la création du player).
@@ -274,7 +310,7 @@ func _on_timer_timeout() -> void:
 3. **Joueur et caméra :** Instanciez `player.tscn` au centre de la vue, puis ajoutez un nœud `Camera2D` en enfant de `Player` afin que l'écran suive ses déplacements.
 4. **Décor :** Instanciez plusieurs copies de `pine_tree.tscn` autour du joueur.
 5. **Générateur d'ennemis (Spawner) :**
-   * Ajoutez un nœud `Path2D` en enfant de `Game` et tracez un rectangle fermé tout autour de la caméra (en dehors de la zone visible).
+   * Dans la scène `game.tscn`, ajoutez un noeud `Path2D` en enfant de l'instance `Player` et tracez un rectangle fermé tout autour de la caméra (en dehors de la zone visible). Le chemin suivra ainsi les déplacements du joueur.
    * Ajoutez un nœud enfant `PathFollow2D` au `Path2D`, et activez **Access as Unique Name** (`%PathFollow2D`).
    * Ajoutez un `Timer` en enfant de `Game`, réglez son intervalle (ex. `0.3` s), cochez **Autostart** et connectez son signal `timeout()` à `game.gd`.
 6. **Écran de Game Over :**
@@ -316,7 +352,18 @@ func _on_player_health_depleted():
 * **`func _on_timer_timeout(): spawn_mob()`** : appelle `spawn_mob()` à chaque déclenchement du `Timer` de la scène principale.
 * **`func _on_player_health_depleted():`** : exécutée dès que le joueur émet le signal `health_depleted`. `%GameOver.show()` affiche l'interface de fin de partie, et `get_tree().paused = true` met l'ensemble de l'arbre de scène en pause, figeant le joueur, les ennemis et les timers.
 
-## 8. Corriger de l'atelier
+## 8. Corrigé de l'atelier
 
 > [!TIP]-Dépôt de correction
 > Consultez le dépôt GitHub de l'atelier pour comparer ou corriger votre projet : [Mohamad-Elhajj/godot-atelier](https://github.com/Mohamad-Elhajj/godot-atelier).
+
+## 9. Sources et crédits
+
+Cet atelier est adapté du tutoriel de GDQuest sur la création d'un premier jeu en 2D avec Godot 4. Les ressources graphiques, les animations et le code source d'origine proviennent de GDQuest et de ses contributeurs.
+
+- [GDQuest – Your First 2D Game From Zero in Godot 4](https://www.youtube.com/watch?v=GwCiGixlqiU)
+- [GDQuest – Tutoriel et ressources du projet](https://www.gdquest.com/library/first_2d_game_godot4_vampire_survivor/)
+- [GDQuest – Dépôt GitHub original](https://github.com/gdquest-demos/getting-started-with-godot-4)
+- [GDQuest – Licences du projet](https://github.com/gdquest-demos/getting-started-with-godot-4/blob/main/LICENSE)
+- [Documentation officielle de Godot Engine](https://docs.godotengine.org/en/stable/)
+- [Licences des ressources et du code de GDQuest](LICENSE-GDQuest.txt)
