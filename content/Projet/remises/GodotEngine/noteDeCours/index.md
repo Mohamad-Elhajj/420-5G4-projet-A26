@@ -202,6 +202,38 @@ Ces configurations peuvent être faites dans l'inspecteur, sans avoir à modifie
 ![Configurations des couches et masques de collision](godot15.png)
 
 ### 5.2 Animation
+
+Godot possède également des outils permettant de créer et de gérer des animations directement dans l'éditeur. On peut, par exemple, animer un personange, déplacer un objet ou modifier progessivement sa taille, sa rotation ou  sa couleur.
+
+#### Les différents outils d'animation
+
+| Noeud | Description |
+|---|---|
+| `AnimatedSprite2D` | Permet de créer une animation en affichant une succession d'images. |
+| `AnimationPlayer` | Permet d'animer différentes propriétés d'un ou de plusieurs nœuds au fil du temps. |
+| `AnimationTree` | Permet de gérer des transitions plus complexes entre plusieurs animations. |
+
+Avec `AnimationPlayer`, il est possible de créer des animations à l'aide d'une ligne du temps (Timeline) et d'images clés (Keyframes). Ces dernières permettent de définir la valeur d'une propriété à différents moments de l'animation.
+
+![Interface d'animation dans Godot](godot16.png)
+
+#### Utilisation des animations dans un jeu
+
+Nous n'avons pas nécessairement besoin de créer toutes nos animations nous-mêmes. Il est possible d'utiliser des ressources contenant des animations déjà préparées et de les déclencher par programmation selon ce qui se passe dans le jeu.
+
+Par exemple, un personnage pourrait posséder une animation de marcher (`walk`) et une animation de repos (`idle`). On pourrait alors utiliser le code suivant pour déterminer quelle animation doit être jouée : 
+
+```gdscript
+if velocity.length() > 0.0:
+    $AnimationPlayer.play("walk")
+else:
+    $AnimationPlayer.play("idle")
+```
+
+Dans cet exemple, on choisit l'animation selon que le personnage est en mouvement ou non. Le noeud `AnimationPlayer` est ici un enfant directe du personnage.
+
+C'est principalement l'utilisation d'animations déjà existantes que nous allons pratiquer dans notre atelier.
+
 ## 6. Exportation et déploiement multiplateforme
 ### 6.1 Plateformes prises en charge
 ### 6.2 Fonctionnement de l'exportation
