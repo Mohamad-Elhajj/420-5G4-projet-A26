@@ -151,9 +151,9 @@ L'importation s'effectue par simple glisser-déposer dans le panneau `FileSystem
 
 Comme nous l'avons mentionné précédemment, Godot possède un moteur physique qui nous permet, entre autres, de gérer les déplacements, les collisions, la gravité et les forces appliquées aux objets. Nous n'avons donc pas besoin de programmer tous ces mécanismes à partir de zéro.
 
-#### Les différetns types de corps physiques
+#### Les différents types de corps physiques
 
-Selon le comportement que nous voulons donner à un objet dans notre jeu, nous pouvons utilsier différents types de noeuds.
+Selon le comportement que nous voulons donner à un objet dans notre jeu, nous pouvons utiliser différents types de noeuds.
 
 | Noeud | Description | Exemple d'utilisation |
 |---|---|---|
@@ -164,23 +164,23 @@ Selon le comportement que nous voulons donner à un objet dans notre jeu, nous p
 
 ![Les différents types de noeuds de collisions](godot12.png)
 
-Il faut touefois noter que `Area2D` n'est pas réellement un corps physique, mais plutôt une zone de détection. Tous ces noeuds possèdent également leurs équivalents en 3D.
+Il faut toutefois noter que `Area2D` n'est pas réellement un corps physique, mais plutôt une zone de détection. Tous ces noeuds possèdent également leurs équivalents en 3D.
 
-#### Les formes de collisions (CollisionShape2D)
+#### Les formes de collision (CollisionShape2D)
 
 Lorsqu'on ajoute une image représentant un objet ou un personnage dans notre jeu, celle-ci ne possède pas automatiquement de collisions. C'est pour cette raison qu'on utilise le noeud `CollisionShape2D`.
 
 Il est possible de lui attribuer différentes formes directement dans l'inspecteur, par exemple :
 
-= `CircleShape2D` : cercle.
-= `RectangleShape2D` : rectangle.
-= `CapsuleShape2D` : capsule.
+- `CircleShape2D` : cercle.
+- `RectangleShape2D` : rectangle.
+- `CapsuleShape2D` : capsule.
 
 La forme de collision ne doit pas nécessairement couvrir toute l'apparence visuelle d'un objet. Par exemple, dans un jeu 2D avec une vue de dessus, on peut utiliser une forme circulaire au niveau des pieds d'un personnage pour gérer ses collisions avec les obstacles.
 
 ![Forme de collision d'un personnage](godot13.png)
 
-Le noeud `CollisionsSHape2D` peut également être utilisé avec une `Area2D`. Dans ce cas, la forme représente une zone de détection plutôt qu'un obstacle physique.
+Le noeud `CollisionShape2D` peut également être utilisé avec une `Area2D`. Dans ce cas, la forme représente une zone de détection plutôt qu'un obstacle physique.
 
 Par exemple, on pourrait ajouter une zone de détection autour d'un personnage afin de déterminer s'il doit subir des dégâts lorsqu'un ennemi entre dans cette zone. On appelle généralement cette zone une `HurtBox`.
 
@@ -191,11 +191,11 @@ Par exemple, on pourrait ajouter une zone de détection autour d'un personnage a
 Dans un jeu vidéo, nous ne voulons pas nécessairement que tous les objets interagissent entre eux. Godot met donc à notre disposition 32 couches de collision que nous pouvons configurer selon nos besoins.
 
 - **Collision Layer** : permet de définir à quelles couches appartient un objet.
-- **Collision Mask** : permet de défiir quelles couches cet objet cherche à détecter.
+- **Collision Mask** : permet de définir quelles couches cet objet cherche à détecter.
 
 Prenons l'exemple d'un jeu dans lequel un personnage peut perdre des points de vie lorsqu'il entre en contact avec un ennemi. Nous voulons que notre zone de détection détecte les ennemis, mais pas les éléments du décor. 
 
-Pour cela, Nous pouvons placer les éléments du décor sur la couche 1 et les ennemis sur la couche 2. Il suffit ensuite de configurer le masque de collision de notre zone de cétection pour qu'elle détecte uniquement les objets appartenant à la couche 2.
+Pour cela, nous pouvons placer les éléments du décor sur la couche 1 et les ennemis sur la couche 2. Il suffit ensuite de configurer le masque de collision de notre zone de détection pour qu'elle détecte uniquement les objets appartenant à la couche 2.
 
 Ces configurations peuvent être faites dans l'inspecteur, sans avoir à modifier notre code.
 
@@ -203,7 +203,7 @@ Ces configurations peuvent être faites dans l'inspecteur, sans avoir à modifie
 
 ### 5.2 Animation
 
-Godot possède également des outils permettant de créer et de gérer des animations directement dans l'éditeur. On peut, par exemple, animer un personange, déplacer un objet ou modifier progessivement sa taille, sa rotation ou  sa couleur.
+Godot possède également des outils permettant de créer et de gérer des animations directement dans l'éditeur. On peut, par exemple, animer un personnage, déplacer un objet ou modifier progressivement sa taille, sa rotation ou  sa couleur.
 
 #### Les différents outils d'animation
 
@@ -221,7 +221,7 @@ Avec `AnimationPlayer`, il est possible de créer des animations à l'aide d'une
 
 Nous n'avons pas nécessairement besoin de créer toutes nos animations nous-mêmes. Il est possible d'utiliser des ressources contenant des animations déjà préparées et de les déclencher par programmation selon ce qui se passe dans le jeu.
 
-Par exemple, un personnage pourrait posséder une animation de marcher (`walk`) et une animation de repos (`idle`). On pourrait alors utiliser le code suivant pour déterminer quelle animation doit être jouée : 
+Par exemple, un personnage pourrait posséder une animation de marche (`walk`) et une animation de repos (`idle`). On pourrait alors utiliser le code suivant pour déterminer quelle animation doit être jouée : 
 
 ```gdscript
 if velocity.length() > 0.0:
@@ -230,7 +230,7 @@ else:
     $AnimationPlayer.play("idle")
 ```
 
-Dans cet exemple, on choisit l'animation selon que le personnage est en mouvement ou non. Le noeud `AnimationPlayer` est ici un enfant directe du personnage.
+Dans cet exemple, on choisit l'animation selon que le personnage est en mouvement ou non. Le noeud `AnimationPlayer` est ici un enfant direct du personnage.
 
 C'est principalement l'utilisation d'animations déjà existantes que nous allons pratiquer dans notre atelier.
 
@@ -240,7 +240,7 @@ Dans un jeu vidéo, nous devons être en mesure de récupérer les entrées de l
 
 Pour cela, Godot possède un système appelé Input Map. Celui-ci nous permet de définir des actions auxquelles nous pouvons associer une ou plusieurs touches.
 
-Par exemple pour déplacer un personange en 2D, nous pourrions définir les actions suivantes : 
+Par exemple, pour déplacer un personnage en 2D, nous pourrions définir les actions suivantes : 
 
 | Action | Touche | Description |
 |---|---|---|
@@ -287,7 +287,7 @@ Godot possède deux principaux noeuds permettant de gérer les caméras :
 
 #### Suivre les déplacements d'un personnage
 
-Comme nous l'Avons vu précédemment, les noeuds enfants héritent notamment des transformations de leurs parents. On peut donc ajouter un noeud `Camera2D` comme enfant d'un personnage afin que la caméra suive automatiquement ses déplacements, sans avoir à programmer ce comportement.
+Comme nous l'avons vu précédemment, les noeuds enfants héritent notamment des transformations de leurs parents. On peut donc ajouter un noeud `Camera2D` comme enfant d'un personnage afin que la caméra suive automatiquement ses déplacements, sans avoir à programmer ce comportement.
 
 ![Caméra associée à un personnage](godot18.png)
 
@@ -297,7 +297,7 @@ Plusieurs propriétés de la caméra peuvent être modifiées directement dans l
 
 - **Zoom** : permet de rapprocher ou d'éloigner la vue du joueur.
 - **Position Smoothing** : permet de rendre les déplacements de la caméra plus fluides.
-- **Limit** : permet de limiter les déplacements de la caméra à une certaines partie du monde.
+- **Limit** : permet de limiter les déplacements de la caméra à une certaine partie du monde.
 
 Ces propriétés nous permettent d'adapter le comportement de la caméra selon les besoins de notre jeu.
 
@@ -305,13 +305,14 @@ Ces propriétés nous permettent d'adapter le comportement de la caméra selon l
 
 ### 6.1 Plateformes prises en charge
 
-L,un des avantages de Godot est qu'il nous permet de développer un jeu à partir d'un même projet et de l'exorter vers différentes plateformes.
+L'un des avantages de Godot est qu'il nous permet de développer un jeu à partir d'un même projet et de l'exporter vers différentes plateformes.
 
 | Catégorie | Plateformes |
 |---|---|
 | Ordinateurs | Windows, macOS et Linux |
 | Appareils mobiles | Android et iOS |
 | Web | Navigateurs Web compatibles |
+| Réalité mixte | visionOS (Apple Vision Pro) |
 
 Il n'est donc pas nécessaire de recréer entièrement notre jeu pour chaque plateforme. Il faut toutefois tenir compte de certaines différences, notamment au niveau des contrôles, de la résolution de l'écran et des performances.
 
@@ -328,11 +329,11 @@ Pour exporter un projet, il faut généralement :
 
 ![Menu d'exportation de Godot](godot19.png)
 
-Le résultat d'exportation dépend de la plateforme sélectionnée. Par exemple, on peut générer un fichier `.exe` pour Windows, un fichier `.apk` pour Android ou encore un ensemble de fichiers permettant d'exécuter notre jeu dans un navigateur Web.
+Le résultat de l'exportation dépend de la plateforme sélectionnée. Par exemple, on peut générer un fichier `.exe` pour Windows, un fichier `.apk` pour Android ou encore un ensemble de fichiers permettant d'exécuter notre jeu dans un navigateur Web.
 
 ### 6.3 Limitations
 
-Bien que Godot permette d'exporter un même projet vers plusieurs plateformes, certaines d'entre elles nécessitent des outils supplémentaires ou présentent certaines limitaitons.
+Bien que Godot permette d'exporter un même projet vers plusieurs plateformes, certaines d'entre elles nécessitent des outils supplémentaires ou présentent certaines limitations.
 
 | Plateforme | Particularités et limitations |
 |---|---|
@@ -340,13 +341,12 @@ Bien que Godot permette d'exporter un même projet vers plusieurs plateformes, c
 | iOS | Nécessite un ordinateur sous macOS avec Xcode. |
 | Web | Nécessite le moteur de rendu Compatibility. Les projets utilisant C# avec Godot 4 ne peuvent actuellement pas être exportés vers le Web. |
 | Consoles | L'exportation vers les consoles commerciales nécessite généralement des solutions de portage supplémentaires et l'autorisation du fabricant. |
-| Réalité mixte | visionOS (Apple Vision Pro) |
 
 Il est donc important de déterminer les plateformes que nous souhaitons prendre en charge dès le début du développement afin de faire les bons choix technologiques.
 
 ## 7. Avantages et limitations de Godot
 
-Comme tout moteur de jeu, Godot possède des avantages, mais également certaines limitaions, pour ne pas dire désavantages, dont il faut tenir compte avant de commencer un projet.
+Comme tout moteur de jeu, Godot possède des avantages, mais également certaines limitations, pour ne pas dire désavantages, dont il faut tenir compte avant de commencer un projet.
 
 #### Avantages
 
@@ -376,14 +376,14 @@ Godot n'est évidemment pas le seul moteur de jeu disponible sur le marché. Par
 
 Le choix d'un moteur dépend donc principalement des besoins du projet, des connaissances de l'équipe et des plateformes ciblées.
 
-Dans le cadre d'une introduction au développement de jeux vidéo, Godot représente un choix intéressant grâce à son acessibilité et à ses différents outils intégrés.
+Dans le cadre d'une introduction au développement de jeux vidéo, Godot représente un choix intéressant grâce à son accessibilité et à ses différents outils intégrés.
 
 ## 8. Conclusion
 
 À travers ces notes de cours, nous avons découvert les principales fonctionnalités de Godot ainsi que son fonctionnement général. Nous avons notamment abordé son architecture basée sur les noeuds et les scènes, la programmation avec GDScript, la gestion des ressources, la physique, les animations et les entrées de l'utilisateur.
 
-Bien que nous nous soyons principalement concentrés sur le développement en 2D, Dogot possède également de nombreux outils permettant de développer des jeux en 3D.
+Bien que nous nous soyons principalement concentrés sur le développement en 2D, Godot possède également de nombreux outils permettant de développer des jeux en 3D.
 
-Nous allons maintenant mettre en pratique plusieurs des notions abodées dans ces notes de cours à travers un atelier dans lequel nous réaliserons un jeu vidéo en 2D.
+Nous allons maintenant mettre en pratique plusieurs des notions abordées dans ces notes de cours à travers un atelier dans lequel nous réaliserons un jeu vidéo en 2D.
 
 ## 9. Sources et références bibliographiques
