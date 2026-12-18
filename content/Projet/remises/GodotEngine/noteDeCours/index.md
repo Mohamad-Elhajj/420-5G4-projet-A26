@@ -414,3 +414,20 @@ Bien que nous nous soyons principalement concentrés sur le développement en 2D
 Nous allons maintenant mettre en pratique plusieurs des notions abordées dans ces notes de cours à travers un atelier dans lequel nous réaliserons un jeu vidéo en 2D.
 
 ## 9. Sources et références bibliographiques
+
+### Documentation officielle
+
+- [Godot Engine – Site officiel](https://godotengine.org/)
+- [Godot Engine – Documentation officielle](https://docs.godotengine.org/en/stable/)
+- [Unity – Licences et abonnements](https://unity.com/products)
+- [Unreal Engine – Licences](https://www.unrealengine.com/license)
+
+### Travaux universitaires et articles
+
+- [Mémoire de bachelor – Université de Tampere](https://trepo.tuni.fi/bitstream/handle/10024/227088/JarvenpaaSampo.pdf?sequence=2#page=29)
+- [Mémoire universitaire – Brno University of Technology](https://dspace.vut.cz/server/api/core/bitstreams/63d461b4-2cd1-495f-86e6-3d164671622e/content#page=13)
+- [Automaton Media – Interview sur Godot et son évolution](https://automaton-media.com/en/interviews/godot-engines-key-figures-answer-a-developers-questions-about-everything-from-console-porting-and-user-support-to-ai-and-the-engines-future/)
+
+### Ressources pédagogiques complémentaires
+
+- [GDQuest – Chaîne YouTube](https://www.youtube.com/channel/UCxboW7x0jZqFdvMdCFKTMsQ)
