@@ -39,11 +39,38 @@ Un nœud est la brique élémentaire d'un jeu dans Godot. Chaque nœud possède 
 
 - **`CharacterBody2D`** : gère un personnage contrôlé par l'utilisateur ainsi que ses collisions via des méthodes intégrées comme `move_and_slide()`.
 
+- **`Timer`** : permet de déclencher un événement après un certain délai ou à intervalles réguliers.
+
+- **`ProgressBar`** : permet de représenter visuellement une valeur, comme les points de vie d'un personnage.
+
+- **`CanvasLayer`** : permet de gérer différentes couches d'affichage, notamment pour les interfaces et les arrière-plans.
+
+- **`Path2D`** : permet de définir un chemin dans un environnement 2D.
+
+- **`PathFollow2D`** : permet de déterminer une position le long d'un chemin défini par un `Path2D`.
+
 ![Alt text](godot2.png)
 
 ### 2.2 Les scènes (Scenes)
 
 Une scène est un regroupement hiérarchique de nœuds enregistré dans un fichier (`.tscn`) pour former une entité complète et autonome. Alors que le nœud représente un composant isolé, la scène assemble plusieurs nœuds aux rôles complémentaires. Par exemple, une scène `Personnage.tscn` combine un nœud racine `CharacterBody2D` (mouvement) avec des enfants `Sprite2D` (apparence), `CollisionShape2D` (boîte de collision) et `AnimationPlayer` (animations). L'atout majeur des scènes est leur réutilisabilité : une scène d'ennemi peut être dupliquée dans l'éditeur ou générée dynamiquement en cours de partie via les méthodes `preload()`, `instantiate()` et `add_child()`, évitant ainsi toute duplication de code.
+
+Voici un exemple d'instanciation d'une scène par programmation :
+
+```gdscript
+func spawn_enemy():
+    var enemy_scene = preload("res://enemy.tscn")
+    var enemy = enemy_scene.instantiate()
+    add_child(enemy)
+```
+
+Dans cet exemple :
+
+- `preload()` permet de charger la ressource contenant la scène.
+- `instantiate()` permet de créer une nouvelle instance de cette scène.
+- `add_child()` permet d'ajouter cette instance comme enfant du noeud courant.
+
+Ce mécanisme est particulièrement utile lorsqu'on souhaite faire apparaître plusieurs ennemis ou projectiles en cours de partie.
 
 ![Alt text](godot3.png)
 
