@@ -274,6 +274,33 @@ var direction = Input.get_vector("move_left", "move_right", "move_up", "move_dow
 
 Cette méthode nous retourne un `Vector2` représentant la direction du déplacement. Nous pouvons ensuite utiliser ce vecteur pour calculer la vitesse de notre personnage.
 
+### 5.4 Caméra et déplacements
+
+Dans un jeu vidéo, la caméra permet de définir la partie du monde que le joueur peut voir à l'écran. Selon le type de jeu que nous développons, celle-ci peut rester immobile, suivre un personnage ou encore se déplacer indépendamment de celui-ci.
+
+Godot possède deux principaux noeuds permettant de gérer les caméras :
+
+| Noeud | Description |
+|---|---|
+| `Camera2D` | Permet de gérer la partie visible d'une scène en 2D. |
+| `Camera3D` | Permet de définir le point de vue du joueur dans un environnement en 3D. |
+
+#### Suivre les déplacements d'un personnage
+
+Comme nous l'Avons vu précédemment, les noeuds enfants héritent notamment des transformations de leurs parents. On peut donc ajouter un noeud `Camera2D` comme enfant d'un personnage afin que la caméra suive automatiquement ses déplacements, sans avoir à programmer ce comportement.
+
+![Caméra associée à un personnage](godot18.png)
+
+#### Configuration de la caméra
+
+Plusieurs propriétés de la caméra peuvent être modifiées directement dans l'inspecteur.
+
+- **Zoom** : permet de rapprocher ou d'éloigner la vue du joueur.
+- **Position Smoothing** : permet de rendre les déplacements de la caméra plus fluides.
+- **Limit** : permet de limiter les déplacements de la caméra à une certaines partie du monde.
+
+Ces propriétés nous permettent d'adapter le comportement de la caméra selon les besoins de notre jeu.
+
 ## 6. Exportation et déploiement multiplateforme
 ### 6.1 Plateformes prises en charge
 ### 6.2 Fonctionnement de l'exportation
