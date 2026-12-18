@@ -379,4 +379,11 @@ Le choix d'un moteur dépend donc principalement des besoins du projet, des conn
 Dans le cadre d'une introduction au développement de jeux vidéo, Godot représente un choix intéressant grâce à son acessibilité et à ses différents outils intégrés.
 
 ## 8. Conclusion
+
+À travers ces notes de cours, nous avons découvert les principales fonctionnalités de Godot ainsi que son fonctionnement général. Nous avons notamment abordé son architecture basée sur les noeuds et les scènes, la programmation avec GDScript, la gestion des ressources, la physique, les animations et les entrées de l'utilisateur.
+
+Bien que nous nous soyons principalement concentrés sur le développement en 2D, Dogot possède également de nombreux outils permettant de développer des jeux en 3D.
+
+Nous allons maintenant mettre en pratique plusieurs des notions abodées dans ces notes de cours à travers un atelier dans lequel nous réaliserons un jeu vidéo en 2D.
+
 ## 9. Sources et références bibliographiques
