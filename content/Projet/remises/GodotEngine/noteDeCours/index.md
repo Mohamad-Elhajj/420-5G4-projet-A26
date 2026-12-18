@@ -49,7 +49,7 @@ Une scène est un regroupement hiérarchique de nœuds enregistré dans un fichi
 
 ### 2.3 L'arbre de scènes (Scene Tree)
 
-L'arbre de scènes structure l'ensemble des nœuds actifs d'un jeu selon une arborescence partant d'un nœud racine (`Root Node`). Les relations parent-enfant dictent le comportement spatial et logique : un enfant hérite des transformations (`position`, `rotation`) de son parent et est automatiquement détruit si ce dernier est supprimé. De plus, chaque nœud suit un cycle de vie précis rythmé par des fonctions automatiques (`callbacks`) : `_init()` à la création, `_enter_tree()` à l'insertion dans l'arbre, `_ready()` lorsque le nœud et ses enfants sont initialisés, `_process(delta)` à chaque image rendue, `_physics_process(delta)` à fréquence fixe pour la physique, et `_exit_tree()` lors du retrait.
+L'arbre de scènes structure l'ensemble des nœuds actifs d'un jeu selon une arborescence partant d'un nœud racine (`Root Node`). Les relations parent-enfant dictent le comportement spatial et logique. Par défaut, un noeud spatial hérite des transformations (`position`, `rotation`) de son parent lorsque celui-ci est compatible. Un noeud enfant est également automatiquement détruit si son parent est supprimé de la mémoire. De plus, chaque nœud suit un cycle de vie précis rythmé par des fonctions automatiques (`callbacks`) : `_init()` à la création, `_enter_tree()` à l'insertion dans l'arbre, `_ready()` lorsque le nœud et ses enfants sont initialisés, `_process(delta)` à chaque image rendue, `_physics_process(delta)` à fréquence fixe pour la physique, et `_exit_tree()` lors du retrait.
 
 ![Alt text](godot4.png)
 
@@ -77,11 +77,11 @@ Pour programmer les comportements et les mécaniques d'un jeu, Godot prend offic
 
 ### 3.1 GDScript
 
-`GDScript` est un langage orienté objet créé sur mesure pour Godot et directement intégré à son éditeur. Sa syntaxe claire, basée sur l'indentation obligatoire plutôt que sur les accolades, s'inspire fortement de Python. Toutefois, contrairement à Python qui est un langage généraliste nécessitant des bibliothèques externes, `GDScript` intègre nativement les types, les nœuds et les signaux du moteur. Il offre un typage progressif (dynamique par défaut ou statique optionnel). Ses principaux avantages sont sa prise en main rapide et l'absence de compilation manuelle. En revanche, il demeure exclusif à Godot, dispose d'un écosystème externe limité et s'avère moins performant que les langages compilés pour des calculs intensifs.
+`GDScript` est un langage orienté objet créé sur mesure pour Godot et directement intégré à son éditeur. Sa syntaxe claire, basée sur l'indentation obligatoire plutôt que sur les accolades, s'inspire fortement de Python. Toutefois, contrairement à Python qui est un langage généraliste, `GDScript` intègre nativement les types, les nœuds et les signaux du moteur. Il offre un typage progressif (dynamique par défaut ou statique optionnel). Ses principaux avantages sont sa prise en main rapide et l'absence de compilation manuelle. En revanche, il demeure exclusif à Godot, dispose d'un écosystème externe limité et s'avère moins performant que les langages compilés pour des calculs intensifs.
 
 ### 3.2 Support de C#
 
-Grâce à l'intégration de la plateforme `.NET` (via l'édition Godot `.NET`), les développeurs peuvent également écrire des scripts compilés en `C#` (fichiers `.cs`), idéalement à l'aide d'un éditeur externe comme Visual Studio Code. Contrairement au `GDScript` qui utilise le typage dynamique et la convention `snake_case` (`move_and_slide()`), `C#` impose un typage statique strict et adopte le `PascalCase` (`MoveAndSlide()`). `C#` est préférable pour les équipes expérimentées, les projets complexes nécessitant une architecture logicielle rigoureuse, les traitements gourmands en ressources ou l'accès aux vastes bibliothèques `.NET`. Sa principale limitation actuelle réside dans l'impossibilité d'exporter vers le Web sous Godot 4.
+Grâce à l'intégration de la plateforme `.NET` (via l'édition Godot `.NET`), les développeurs peuvent également écrire des scripts compilés en `C#` (fichiers `.cs`), idéalement à l'aide d'un éditeur externe comme Visual Studio Code. Contrairement au `GDScript` qui permet le typage dynamique ou statique et la convention `snake_case` (`move_and_slide()`), `C#` impose un typage statique strict et adopte le `PascalCase` (`MoveAndSlide()`). `C#` peut être intéressant pour les équipes expérimentées, les projets complexes nécessitant une architecture logicielle rigoureuse, les traitements gourmands en ressources ou l'accès aux vastes bibliothèques `.NET`. Sa principale limitation actuelle réside dans l'impossibilité d'exporter vers le Web sous Godot 4.
 
 ![Alt text](godot6.png)
 
@@ -287,7 +287,7 @@ Godot possède deux principaux noeuds permettant de gérer les caméras :
 
 #### Suivre les déplacements d'un personnage
 
-Comme nous l'avons vu précédemment, les noeuds enfants héritent notamment des transformations de leurs parents. On peut donc ajouter un noeud `Camera2D` comme enfant d'un personnage afin que la caméra suive automatiquement ses déplacements, sans avoir à programmer ce comportement.
+Comme nous l'avons vu précédemment, les noeuds spatiaux héritent par défaut des transformations de leurs parents compatibles. On peut donc ajouter un noeud `Camera2D` comme enfant d'un personnage afin que la caméra suive automatiquement ses déplacements, sans avoir à programmer ce comportement.
 
 ![Caméra associée à un personnage](godot18.png)
 
