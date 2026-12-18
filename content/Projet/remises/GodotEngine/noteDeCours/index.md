@@ -345,6 +345,38 @@ Bien que Godot permette d'exporter un même projet vers plusieurs plateformes, c
 Il est donc important de déterminer les plateformes que nous souhaitons prendre en charge dès le début du développement afin de faire les bons choix technologiques.
 
 ## 7. Avantages et limitations de Godot
+
+Comme tout moteur de jeu, Godot possède des avantages, mais également certaines limitaions, pour ne pas dire désavantages, dont il faut tenir compte avant de commencer un projet.
+
+#### Avantages
+
+- **Gratuit et open source** : Godot est distribué sous la licence MIT et ne demande aucun abonnement ni redevance sur les revenus générés par nos jeux.
+- **Accessible** : GDScript possède une syntaxe relativement simple, ce qui facilite l'apprentissage du moteur.
+- **Architecture modulaire** : le système de noeuds et de scènes permet de réutiliser différentes parties d'un projet.
+- **Développement 2D et 3D** : Godot possède des outils adaptés aux deux types de développement. 
+- **Multiplateforme** : il est possible d'exporter un même projet vers plusieurs plateformes.
+
+#### Limitations
+
+- L'exportation vers les consoles commerciales nécessite des démarches et des outils supplémentaires.
+- Certaines plateformes présentent des restrictions selon le langage de programmation utilisé.
+- Certains projets complexes peuvent nécessiter le développement d'outils personnalisés ou l'utilisation d'extensions.
+
 ### 7.1 Comparaison avec les concurrents
+
+Godot n'est évidemment pas le seul moteur de jeu disponible sur le marché. Parmi ses principaux concurrents, on retrouve Unity et Unreal Engine.
+
+| Critère | Godot | Unity | Unreal Engine |
+|---|---|---|---|
+| Licence | Open source (MIT) | Propriétaire | Propriétaire |
+| Coût | Gratuit | Gratuit sous certaines conditions, abonnements payants | Gratuit sous certaines conditions, redevances possibles |
+| Programmation | GDScript, C# | C# | C++, Blueprints |
+| Architecture | Nœuds et scènes | GameObjects et composants | Actors et composants |
+| Développement | 2D et 3D | 2D et 3D | Principalement orienté 3D |
+
+Le choix d'un moteur dépend donc principalement des besoins du projet, des connaissances de l'équipe et des plateformes ciblées.
+
+Dans le cadre d'une introduction au développement de jeux vidéo, Godot représente un choix intéressant grâce à son acessibilité et à ses différents outils intégrés.
+
 ## 8. Conclusion
 ## 9. Sources et références bibliographiques
