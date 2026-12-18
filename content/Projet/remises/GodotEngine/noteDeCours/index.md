@@ -234,6 +234,46 @@ Dans cet exemple, on choisit l'animation selon que le personnage est en mouvemen
 
 C'est principalement l'utilisation d'animations déjà existantes que nous allons pratiquer dans notre atelier.
 
+### 5.3 Gestion des entrées (Input Map)
+
+Dans un jeu vidéo, nous devons être en mesure de récupérer les entrées de l'utilisateur, que ce soit à partir d'un clavier, d'une souris ou d'une manette.
+
+Pour cela, Godot possède un système appelé Input Map. Celui-ci nous permet de définir des actions auxquelles nous pouvons associer une ou plusieurs touches.
+
+Par exemple pour déplacer un personange en 2D, nous pourrions définir les actions suivantes : 
+
+| Action | Touche | Description |
+|---|---|---|
+| `move_up` | W | Déplacement vers le haut |
+| `move_down` | S | Déplacement vers le bas |
+| `move_left` | A | Déplacement vers la gauche |
+| `move_right` | D | Déplacement vers la droite |
+
+Ces actions peuvent être configurées directement dans les paramètres du projet.
+
+![Configuration des actions dans l'Input Map](godot17.png)
+
+L'avantage de ce système est que nous pouvons modifier les touches associées à une action sans avoir à modifier notre code. Il est également possible d'associer plusieurs touches ou boutons à une même action.
+
+#### Récupérer les entrées par programmation
+
+Godot met à notre disposition plusieurs méthodes permettant de récupérer les entrées de l'utilisateur.
+
+| Méthode | Description |
+|---|---|
+| `Input.is_action_pressed()` | Vérifie si une action est actuellement maintenue. |
+| `Input.is_action_just_pressed()` | Vérifie si une action vient d'être déclenchée. |
+| `Input.is_action_just_released()` | Vérifie si une action vient d'être relâchée. |
+| `Input.get_vector()` | Permet de récupérer un vecteur de direction à partir de quatre actions. |
+
+Par exemple, pour récupérer la direction dans laquelle un personnage doit se déplacer, nous pouvons utiliser la méthode suivante : 
+
+```gdscript
+var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+```
+
+Cette méthode nous retourne un `Vector2` représentant la direction du déplacement. Nous pouvons ensuite utiliser ce vecteur pour calculer la vitesse de notre personnage.
+
 ## 6. Exportation et déploiement multiplateforme
 ### 6.1 Plateformes prises en charge
 ### 6.2 Fonctionnement de l'exportation
