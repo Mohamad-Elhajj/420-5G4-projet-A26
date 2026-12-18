@@ -146,7 +146,61 @@ L'importation s'effectue par simple glisser-déposer dans le panneau `FileSystem
 ![Alt text](godot11.png)
 
 ## 5. Développement de jeux 2D et 3D
+
 ### 5.1 Physique et collisions
+
+Comme nous l'avons mentionné précédemment, Godot possède un moteur physique qui nous permet, entre autres, de gérer les déplacements, les collisions, la gravité et les forces appliquées aux objets. Nous n'avons donc pas besoin de programmer tous ces mécanismes à partir de zéro.
+
+#### Les différetns types de corps physiques
+
+Selon le comportement que nous voulons donner à un objet dans notre jeu, nous pouvons utilsier différents types de noeuds.
+
+| Noeud | Description | Exemple d'utilisation |
+|---|---|---|
+| `CharacterBody2D` | Permet de contrôler les déplacements d'un objet par programmation tout en gérant ses collisions. | Personnages et ennemis |
+| `StaticBody2D` | Utilisé principalement pour les objets immobiles avec lesquels d'autres objets peuvent entrer en collision. | Murs, arbres et plateformes |
+| `RigidBody2D` | Permet de créer des objets dont les mouvements sont calculés par le moteur physique en fonction des forces appliquées. | Ballons et caisses |
+| `Area2D` | Permet de détecter la présence d'autres objets dans une zone sans bloquer leurs déplacements. | Zones de dégâts, de détection ou de déclenchement d'événements |
+
+![Les différents types de noeuds de collisions](godot12.png)
+
+Il faut touefois noter que `Area2D` n'est pas réellement un corps physique, mais plutôt une zone de détection. Tous ces noeuds possèdent également leurs équivalents en 3D.
+
+#### Les formes de collisions (CollisionShape2D)
+
+Lorsqu'on ajoute une image représentant un objet ou un personnage dans notre jeu, celle-ci ne possède pas automatiquement de collisions. C'est pour cette raison qu'on utilise le noeud `CollisionShape2D`.
+
+Il est possible de lui attribuer différentes formes directement dans l'inspecteur, par exemple :
+
+= `CircleShape2D` : cercle.
+= `RectangleShape2D` : rectangle.
+= `CapsuleShape2D` : capsule.
+
+La forme de collision ne doit pas nécessairement couvrir toute l'apparence visuelle d'un objet. Par exemple, dans un jeu 2D avec une vue de dessus, on peut utiliser une forme circulaire au niveau des pieds d'un personnage pour gérer ses collisions avec les obstacles.
+
+![Forme de collision d'un personnage](godot13.png)
+
+Le noeud `CollisionsSHape2D` peut également être utilisé avec une `Area2D`. Dans ce cas, la forme représente une zone de détection plutôt qu'un obstacle physique.
+
+Par exemple, on pourrait ajouter une zone de détection autour d'un personnage afin de déterminer s'il doit subir des dégâts lorsqu'un ennemi entre dans cette zone. On appelle généralement cette zone une `HurtBox`.
+
+![Exemple de zone de détection des dégâts](godot14.png)
+
+#### Les couches et masques de collision (Layers et Masks)
+
+Dans un jeu vidéo, nous ne voulons pas nécessairement que tous les objets interagissent entre eux. Godot met donc à notre disposition 32 couches de collision que nous pouvons configurer selon nos besoins.
+
+- **Collision Layer** : permet de définir à quelles couches appartient un objet.
+- **Collision Mask** : permet de défiir quelles couches cet objet cherche à détecter.
+
+Prenons l'exemple d'un jeu dans lequel un personnage peut perdre des points de vie lorsqu'il entre en contact avec un ennemi. Nous voulons que notre zone de détection détecte les ennemis, mais pas les éléments du décor. 
+
+Pour cela, Nous pouvons placer les éléments du décor sur la couche 1 et les ennemis sur la couche 2. Il suffit ensuite de configurer le masque de collision de notre zone de cétection pour qu'elle détecte uniquement les objets appartenant à la couche 2.
+
+Ces configurations peuvent être faites dans l'inspecteur, sans avoir à modifier notre code.
+
+![Configurations des couches et masques de collision](godot15.png)
+
 ### 5.2 Animation
 ## 6. Exportation et déploiement multiplateforme
 ### 6.1 Plateformes prises en charge
