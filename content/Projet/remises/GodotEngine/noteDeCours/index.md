@@ -302,9 +302,48 @@ Plusieurs propriétés de la caméra peuvent être modifiées directement dans l
 Ces propriétés nous permettent d'adapter le comportement de la caméra selon les besoins de notre jeu.
 
 ## 6. Exportation et déploiement multiplateforme
+
 ### 6.1 Plateformes prises en charge
+
+L,un des avantages de Godot est qu'il nous permet de développer un jeu à partir d'un même projet et de l'exorter vers différentes plateformes.
+
+| Catégorie | Plateformes |
+|---|---|
+| Ordinateurs | Windows, macOS et Linux |
+| Appareils mobiles | Android et iOS |
+| Web | Navigateurs Web compatibles |
+
+Il n'est donc pas nécessaire de recréer entièrement notre jeu pour chaque plateforme. Il faut toutefois tenir compte de certaines différences, notamment au niveau des contrôles, de la résolution de l'écran et des performances.
+
 ### 6.2 Fonctionnement de l'exportation
+
+Godot possède un système d'exportation directement intégré à son éditeur. Celui-ci permet de générer une version du jeu qui peut être utilisée sans avoir à installer l'éditeur Godot.
+
+Pour exporter un projet, il faut généralement :
+
+1. Installer les modèles d'exportation (Export Templates).
+2. Sélectionner la plateforme vers laquelle nous voulons exporter notre jeu.
+3. Configurer les paramètres d'exportation.
+4. Générer les fichiers nécessaires à la distribution du jeu.
+
+![Menu d'exportation de Godot](godot19.png)
+
+Le résultat d'exportation dépend de la plateforme sélectionnée. Par exemple, on peut générer un fichier `.exe` pour Windows, un fichier `.apk` pour Android ou encore un ensemble de fichiers permettant d'exécuter notre jeu dans un navigateur Web.
+
 ### 6.3 Limitations
+
+Bien que Godot permette d'exporter un même projet vers plusieurs plateformes, certaines d'entre elles nécessitent des outils supplémentaires ou présentent certaines limitaitons.
+
+| Plateforme | Particularités et limitations |
+|---|---|
+| Android | Nécessite notamment les outils de développement Android et Java pour l'exportation depuis un ordinateur. |
+| iOS | Nécessite un ordinateur sous macOS avec Xcode. |
+| Web | Nécessite le moteur de rendu Compatibility. Les projets utilisant C# avec Godot 4 ne peuvent actuellement pas être exportés vers le Web. |
+| Consoles | L'exportation vers les consoles commerciales nécessite généralement des solutions de portage supplémentaires et l'autorisation du fabricant. |
+| Réalité mixte | visionOS (Apple Vision Pro) |
+
+Il est donc important de déterminer les plateformes que nous souhaitons prendre en charge dès le début du développement afin de faire les bons choix technologiques.
+
 ## 7. Avantages et limitations de Godot
 ### 7.1 Comparaison avec les concurrents
 ## 8. Conclusion
